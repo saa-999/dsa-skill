@@ -37,9 +37,7 @@ counterpart, are compared against brute-force models on random inputs.
 The skill is also listed on the Agensi marketplace:
 [Data Structures, Algorithms & Design Patterns (Java)](https://agensi.io/skills/data-structures-algorithms-design-patterns-java).
 
-<p align="center">
-  <img src="assets/agensi-listing.png" alt="The skill's listing page on Agensi" width="720">
-</p>
+
 
 ## Install
 
