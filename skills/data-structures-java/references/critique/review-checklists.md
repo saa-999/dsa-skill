@@ -24,7 +24,7 @@ Use with `critique-style.md`. Each item points to the file that explains it. Tic
 - **Hash tables** (`hash-tables.md`): `equals`/`hashCode` consistent; keys immutable; index never negative; load factor bounded; flooding defence if keys are attacker-chosen; no reliance on iteration order.
 - **Trees** (`trees-binary-trees.md`, `search-trees.md`): balanced or iterative; comparator is a total order with tie-breaks; cached fields (height/size/color) updated bottom-up after rotations; BST check uses min/max bounds.
 - **Heaps** (`heaps-priority-queues.md`): heapify O(n) for bulk builds; comparator overflow-safe; nobody iterates expecting sorted order; no mutation of priorities in place.
-- **Graphs** (`graphs.md`): representation fits density; BFS marks on enqueue; Dijkstra only with non-negative finite weights; DFS iterative for large graphs; vertex ids validated.
+- **Graphs** (`graphs.md`, `graph-types.md`): the vertex holds everything the next step depends on; loops, parallel edges and several components handled; computed graphs have a limit on states; representation fits density; BFS marks on enqueue; Dijkstra only with non-negative finite weights; DFS iterative for large graphs; vertex ids validated.
 - **Union-Find** (`disjoint-set.md`): union by rank/size and path compression both present; `find` iterative.
 
 ## 4. Java specifics

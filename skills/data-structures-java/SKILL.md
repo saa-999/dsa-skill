@@ -35,7 +35,7 @@ All paths below are relative to this skill's folder.
    snippet from `references/examples/worked-examples.md`, or a case study from
    `references/examples/design-case-studies.md`. Prefer real code from `code/` over code written from memory.
 6. **Cite sources.** Name the source of a bound, rule or definition in a short form ("CLRS ch. 17", "Pugh 1990",
-   "CERT OBJ05-J"). The full list of 176 sources is `references/sources.md`. Never invent page numbers or quotes.
+   "CERT OBJ05-J"). The full list of 189 sources is `references/sources.md`. Never invent page numbers or quotes.
 7. **Critique your own code before you hand it over**, using `references/critique/critique-style.md`.
    When asked to review someone's code, use the same file and `references/critique/review-checklists.md`.
 8. **Explaining to Saud:** answer in the language he writes in. When he writes Arabic, explain in plain, clear
@@ -60,7 +60,9 @@ All paths below are relative to this skill's folder.
 | Heaps and priority queues | `references/structures/heaps-priority-queues.md` | `dsa/heap/BinaryHeap.java` |
 | Tries and radix trees | `references/structures/tries.md` | `dsa/tree/Trie.java` |
 | Segment tree, Fenwick tree, interval tree, sparse table | `references/structures/range-query-trees.md` | `dsa/tree/SegmentTree.java`, `FenwickTree.java` |
-| Graphs, BFS, DFS, Dijkstra, topological sort, MST | `references/structures/graphs.md` | `dsa/graph/Graph.java`, `GraphAlgorithms.java` |
+| **Is my problem a graph?** Modelling vertices and states, types of graphs, representations, which algorithm fits | `references/structures/graph-types.md` | `dsa/graph/Graph.java`, `CompressedGraph.java`, `AdjacencyMatrix.java`, `ImplicitGraph.java` |
+| Graph basics: BFS, DFS, Dijkstra, topological sort, MST | `references/structures/graphs.md` | `dsa/graph/GraphAlgorithms.java` |
+| 0-1 BFS, Bellman–Ford, Floyd–Warshall, A*, strong components, bridges, Euler path, LCA, maximum flow, minimum cut, matching, colouring, PageRank, travelling salesman | `references/algorithms/graph-algorithms.md` | `dsa/graph/ShortestPathAlgorithms.java`, `AStar.java`, `Connectivity.java`, `EulerPath.java`, `LowestCommonAncestor.java`, `FlowNetwork.java`, `BipartiteMatching.java`, `GraphColoring.java`, `PageRank.java`, `TravellingSalesman.java` |
 | Union-Find (disjoint sets) | `references/structures/disjoint-set.md` | `dsa/graph/DisjointSet.java` |
 | k-d trees, suffix arrays, bitsets, persistent structures, ropes | `references/structures/specialized.md` | — (uses JDK where possible) |
 | **Any language other than Java**: porting a design, the matching library type, traps that change (heap direction, sort stability, overflow, recursion) | `references/foundations/languages.md` | — |
@@ -160,7 +162,7 @@ Use one specialist for a narrow question and the team for a wide one. For a quic
 
 ## Sources this skill is built on
 
-Full list with what each is used for: `references/sources.md` (176 books, papers, specifications and courses). The main ones:
+Full list with what each is used for: `references/sources.md` (189 books, papers, specifications and courses). The main ones:
 
 CLRS *Introduction to Algorithms* (4th ed.), Sedgewick & Wayne *Algorithms* (4th ed., Java), Goodrich, Tamassia & Goldwasser
 *Data Structures and Algorithms in Java* (6th ed.), Knuth *TAOCP*, Bloch *Effective Java* (3rd ed.), the Java SE API docs and OpenJDK source,

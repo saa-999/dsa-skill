@@ -1,6 +1,6 @@
 # Sources
 
-The skill draws on the 176 sources below, grouped by topic and numbered. Each entry says what the skill
+The skill draws on the 189 sources below, grouped by topic and numbered. Each entry says what the skill
 uses it for. Reference files cite them by author and year; this list gives the full details.
 
 **How to use sources in answers**
@@ -13,8 +13,8 @@ uses it for. Reference files cite them by author and year; this list gives the f
 4. For Java behaviour, the API docs and OpenJDK source for the user's Java version win over any book.
 
 The bibliographic details (authors, title, venue, volume, year) were written from the standard published
-editions and were not checked against a bibliographic database by machine, so confirm a citation before relying on it
-in formal work.
+editions. Only 93–105 were checked by machine against bibliographic databases (Crossref and OpenAIRE), so confirm any other
+citation before relying on it in formal work.
 
 ## Algorithms and data structures: books
 
@@ -119,105 +119,118 @@ in formal work.
 90. Hirschberg. "A linear space algorithm for computing maximal common subsequences." *CACM* 18(6), 1975. — *LCS in linear space*
 91. Knuth, Morris & Pratt. "Fast pattern matching in strings." *SIAM J. Computing* 6(2), 1977. — *string search*
 92. Karp & Rabin. "Efficient randomized pattern-matching algorithms." *IBM J. Research and Development* 31(2), 1987. — *rolling hashes*
+93. Ford & Fulkerson. "Maximal flow through a network." *Canadian Journal of Mathematics* 8, 1956. — *max-flow min-cut theorem*
+94. Dinitz. "Dinitz' algorithm: the original version and Even's version." *Theoretical Computer Science: Essays in Memory of Shimon Even*, Springer, 2006. — *the 1970 flow algorithm known as Dinic's*
+95. Hopcroft & Karp. "An n^(5/2) algorithm for maximum matchings in bipartite graphs." *SIAM J. Computing* 2(4), 1973. — *bipartite matching*
+96. Berge. "Two theorems in graph theory." *PNAS* 43(9), 1957. — *augmenting paths*
+97. Hopcroft & Tarjan. "Algorithm 447: efficient algorithms for graph manipulation." *CACM* 16(6), 1973. — *bridges, articulation points*
+98. Hierholzer. "Ueber die Möglichkeit, einen Linienzug ohne Wiederholung und ohne Unterbrechung zu umfahren." *Mathematische Annalen* 6, 1873. — *Euler paths*
+99. Bender & Farach-Colton. "The LCA problem revisited." LATIN 2000. — *lowest common ancestors*
+100. Karp. "Reducibility among combinatorial problems." *Complexity of Computer Computations*, Plenum, 1972. — *NP-hardness of colouring and Hamiltonian cycles*
+101. Brélaz. "New methods to color the vertices of a graph." *CACM* 22(4), 1979. — *DSATUR*
+102. Held & Karp. "A dynamic programming approach to sequencing problems." *J. SIAM* 10(1), 1962. — *exact travelling salesman*
+103. Croes. "A method for solving traveling-salesman problems." *Operations Research* 6(6), 1958. — *2-opt*
+104. Brin & Page. "The anatomy of a large-scale hypertextual Web search engine." *Computer Networks and ISDN Systems* 30, 1998. — *PageRank*
+105. Hogan et al. "Knowledge graphs." *ACM Computing Surveys* 54(4), 2021. — *knowledge graphs*
 
 ## Software design: books
 
-93. Gamma, Helm, Johnson & Vlissides. *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley, 1994. — *the 23 patterns (`gof/`)*
-94. Bloch. *Effective Java*, 3rd ed. Addison-Wesley, 2018. — *class design, generics, equals/hashCode, immutability*
-95. Liskov & Guttag. *Program Development in Java: Abstraction, Specification, and Object-Oriented Design*. Addison-Wesley, 2000. — *specification first, rep invariants, abstraction functions*
-96. Meyer. *Object-Oriented Software Construction*, 2nd ed. Prentice Hall, 1997. — *design by contract*
-97. Ousterhout. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021. — *deep modules, complexity, design it twice*
-98. Martin. *Agile Software Development: Principles, Patterns, and Practices*. Prentice Hall, 2002. — *SOLID*
-99. Martin. *Clean Code*. Prentice Hall, 2008. — *functions, names, small classes*
-100. Martin. *Clean Architecture*. Prentice Hall, 2017. — *dependency rule, boundaries*
-101. Fowler. *Refactoring*, 2nd ed. Addison-Wesley, 2018. — *code smells and refactorings*
-102. McConnell. *Code Complete*, 2nd ed. Microsoft Press, 2004. — *construction practices, pseudocode programming process, reviews*
-103. Hunt & Thomas. *The Pragmatic Programmer*, 20th anniversary ed. Addison-Wesley, 2019. — *DRY, orthogonality, tracer bullets*
-104. Kernighan & Pike. *The Practice of Programming*. Addison-Wesley, 1999. — *simplicity, interfaces, testing*
-105. Beck. *Test-Driven Development: By Example*. Addison-Wesley, 2002. — *TDD as a design approach*
-106. Freeman & Pryce. *Growing Object-Oriented Software, Guided by Tests*. Addison-Wesley, 2009. — *outside-in TDD, roles and mocks*
-107. Feathers. *Working Effectively with Legacy Code*. Prentice Hall, 2004. — *seams, characterization tests*
-108. Evans. *Domain-Driven Design*. Addison-Wesley, 2003. — *entities, value objects, layering*
-109. Wirfs-Brock & McKean. *Object Design: Roles, Responsibilities, and Collaborations*. Addison-Wesley, 2003. — *responsibility-driven design*
-110. Larman. *Applying UML and Patterns*, 3rd ed. Prentice Hall, 2004. — *GRASP responsibility assignment*
-111. Wlaschin. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018. — *making illegal states unrepresentable*
-112. Stepanov & McJones. *Elements of Programming*. Addison-Wesley, 2009. — *generic programming*
-113. Dijkstra. *A Discipline of Programming*. Prentice Hall, 1976. — *deriving programs from invariants*
-114. Gries. *The Science of Programming*. Springer, 1981. — *loop invariants, program derivation*
-115. Freeman & Robson. *Head First Design Patterns*, 2nd ed. O'Reilly, 2020. — *beginner-friendly pattern explanations*
-116. Bass, Clements & Kazman. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2021. — *quality attributes, trade-off analysis*
-117. Brooks. *The Mythical Man-Month*, anniversary ed. Addison-Wesley, 1995. — *conceptual integrity, "No Silver Bullet"*
+106. Gamma, Helm, Johnson & Vlissides. *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley, 1994. — *the 23 patterns (`gof/`)*
+107. Bloch. *Effective Java*, 3rd ed. Addison-Wesley, 2018. — *class design, generics, equals/hashCode, immutability*
+108. Liskov & Guttag. *Program Development in Java: Abstraction, Specification, and Object-Oriented Design*. Addison-Wesley, 2000. — *specification first, rep invariants, abstraction functions*
+109. Meyer. *Object-Oriented Software Construction*, 2nd ed. Prentice Hall, 1997. — *design by contract*
+110. Ousterhout. *A Philosophy of Software Design*, 2nd ed. Yaknyam Press, 2021. — *deep modules, complexity, design it twice*
+111. Martin. *Agile Software Development: Principles, Patterns, and Practices*. Prentice Hall, 2002. — *SOLID*
+112. Martin. *Clean Code*. Prentice Hall, 2008. — *functions, names, small classes*
+113. Martin. *Clean Architecture*. Prentice Hall, 2017. — *dependency rule, boundaries*
+114. Fowler. *Refactoring*, 2nd ed. Addison-Wesley, 2018. — *code smells and refactorings*
+115. McConnell. *Code Complete*, 2nd ed. Microsoft Press, 2004. — *construction practices, pseudocode programming process, reviews*
+116. Hunt & Thomas. *The Pragmatic Programmer*, 20th anniversary ed. Addison-Wesley, 2019. — *DRY, orthogonality, tracer bullets*
+117. Kernighan & Pike. *The Practice of Programming*. Addison-Wesley, 1999. — *simplicity, interfaces, testing*
+118. Beck. *Test-Driven Development: By Example*. Addison-Wesley, 2002. — *TDD as a design approach*
+119. Freeman & Pryce. *Growing Object-Oriented Software, Guided by Tests*. Addison-Wesley, 2009. — *outside-in TDD, roles and mocks*
+120. Feathers. *Working Effectively with Legacy Code*. Prentice Hall, 2004. — *seams, characterization tests*
+121. Evans. *Domain-Driven Design*. Addison-Wesley, 2003. — *entities, value objects, layering*
+122. Wirfs-Brock & McKean. *Object Design: Roles, Responsibilities, and Collaborations*. Addison-Wesley, 2003. — *responsibility-driven design*
+123. Larman. *Applying UML and Patterns*, 3rd ed. Prentice Hall, 2004. — *GRASP responsibility assignment*
+124. Wlaschin. *Domain Modeling Made Functional*. Pragmatic Bookshelf, 2018. — *making illegal states unrepresentable*
+125. Stepanov & McJones. *Elements of Programming*. Addison-Wesley, 2009. — *generic programming*
+126. Dijkstra. *A Discipline of Programming*. Prentice Hall, 1976. — *deriving programs from invariants*
+127. Gries. *The Science of Programming*. Springer, 1981. — *loop invariants, program derivation*
+128. Freeman & Robson. *Head First Design Patterns*, 2nd ed. O'Reilly, 2020. — *beginner-friendly pattern explanations*
+129. Bass, Clements & Kazman. *Software Architecture in Practice*, 4th ed. Addison-Wesley, 2021. — *quality attributes, trade-off analysis*
+130. Brooks. *The Mythical Man-Month*, anniversary ed. Addison-Wesley, 1995. — *conceptual integrity, "No Silver Bullet"*
 
 ## Software design: papers, talks and articles
 
-118. Parnas. "On the criteria to be used in decomposing systems into modules." *CACM* 15(12), 1972. — *information hiding*
-119. Wirth. "Program development by stepwise refinement." *CACM* 14(4), 1971. — *top-down design*
-120. Dijkstra. "The humble programmer." *CACM* 15(10), 1972. — *intellectual manageability*
-121. Hoare. "An axiomatic basis for computer programming." *CACM* 12(10), 1969. — *pre/postconditions*
-122. Floyd. "Assigning meanings to programs." *Proc. Symposia in Applied Mathematics* 19, 1967. — *invariants*
-123. Liskov & Zilles. "Programming with abstract data types." *SIGPLAN Notices* 9(4), 1974. — *abstract data types*
-124. Liskov & Wing. "A behavioral notion of subtyping." *ACM TOPLAS* 16(6), 1994. — *Liskov substitution principle*
-125. Meyer. "Applying 'design by contract'." *IEEE Computer* 25(10), 1992. — *contracts*
-126. Stevens, Myers & Constantine. "Structured design." *IBM Systems Journal* 13(2), 1974. — *coupling and cohesion*
-127. Beck & Cunningham. "A laboratory for teaching object-oriented thinking." OOPSLA 1989. — *CRC cards*
-128. Claessen & Hughes. "QuickCheck: a lightweight tool for random testing of Haskell programs." ICFP 2000. — *property-based testing*
-129. Hughes. "Why functional programming matters." *The Computer Journal* 32(2), 1989. — *modularity through composition*
-130. McCabe. "A complexity measure." *IEEE TSE* SE-2(4), 1976. — *cyclomatic complexity*
-131. Brooks. "No silver bullet: essence and accidents of software engineering." *IEEE Computer* 20(4), 1987. — *essential vs accidental complexity*
-132. Bloch. "How to design a good API and why it matters." OOPSLA 2006 Companion. — *API design checklist*
-133. Nygard. "Documenting architecture decisions." Cognitect blog, 2011. — *decision records in the design phase*
-134. Cockburn. "Hexagonal architecture." alistair.cockburn.us, 2005. — *ports and adapters*
-135. Bernhardt. "Boundaries." Talk, SCNA 2012. — *functional core, imperative shell*
-136. Minsky. "Effective ML Revisited." Jane Street Tech Blog, 2011. — *make illegal states unrepresentable*
-137. Acton. "Data-Oriented Design and C++." CppCon 2014 keynote. — *data-oriented design*
-138. Drepper. "What every programmer should know about memory." Red Hat, 2007. — *caches, memory layout*
-139. Sweller & Cooper. "The use of worked examples as a substitute for problem solving in learning algebra." *Cognition and Instruction* 2(1), 1985. — *why the skill teaches through worked examples*
+131. Parnas. "On the criteria to be used in decomposing systems into modules." *CACM* 15(12), 1972. — *information hiding*
+132. Wirth. "Program development by stepwise refinement." *CACM* 14(4), 1971. — *top-down design*
+133. Dijkstra. "The humble programmer." *CACM* 15(10), 1972. — *intellectual manageability*
+134. Hoare. "An axiomatic basis for computer programming." *CACM* 12(10), 1969. — *pre/postconditions*
+135. Floyd. "Assigning meanings to programs." *Proc. Symposia in Applied Mathematics* 19, 1967. — *invariants*
+136. Liskov & Zilles. "Programming with abstract data types." *SIGPLAN Notices* 9(4), 1974. — *abstract data types*
+137. Liskov & Wing. "A behavioral notion of subtyping." *ACM TOPLAS* 16(6), 1994. — *Liskov substitution principle*
+138. Meyer. "Applying 'design by contract'." *IEEE Computer* 25(10), 1992. — *contracts*
+139. Stevens, Myers & Constantine. "Structured design." *IBM Systems Journal* 13(2), 1974. — *coupling and cohesion*
+140. Beck & Cunningham. "A laboratory for teaching object-oriented thinking." OOPSLA 1989. — *CRC cards*
+141. Claessen & Hughes. "QuickCheck: a lightweight tool for random testing of Haskell programs." ICFP 2000. — *property-based testing*
+142. Hughes. "Why functional programming matters." *The Computer Journal* 32(2), 1989. — *modularity through composition*
+143. McCabe. "A complexity measure." *IEEE TSE* SE-2(4), 1976. — *cyclomatic complexity*
+144. Brooks. "No silver bullet: essence and accidents of software engineering." *IEEE Computer* 20(4), 1987. — *essential vs accidental complexity*
+145. Bloch. "How to design a good API and why it matters." OOPSLA 2006 Companion. — *API design checklist*
+146. Nygard. "Documenting architecture decisions." Cognitect blog, 2011. — *decision records in the design phase*
+147. Cockburn. "Hexagonal architecture." alistair.cockburn.us, 2005. — *ports and adapters*
+148. Bernhardt. "Boundaries." Talk, SCNA 2012. — *functional core, imperative shell*
+149. Minsky. "Effective ML Revisited." Jane Street Tech Blog, 2011. — *make illegal states unrepresentable*
+150. Acton. "Data-Oriented Design and C++." CppCon 2014 keynote. — *data-oriented design*
+151. Drepper. "What every programmer should know about memory." Red Hat, 2007. — *caches, memory layout*
+152. Sweller & Cooper. "The use of worked examples as a substitute for problem solving in learning algebra." *Cognition and Instruction* 2(1), 1985. — *why the skill teaches through worked examples*
 
 ## Code review and quality
 
-140. Fagan. "Design and code inspections to reduce errors in program development." *IBM Systems Journal* 15(3), 1976. — *design and code inspections*
-141. Bacchelli & Bird. "Expectations, outcomes, and challenges of modern code review." ICSE 2013. — *what reviews find*
-142. Sadowski, Söderberg, Church, Sipko & Bacchelli. "Modern code review: a case study at Google." ICSE-SEIP 2018. — *review practice at scale*
-143. Google. *Engineering Practices Documentation* ("How to do a code review"). google.github.io/eng-practices. — *review standard*
-144. Google. *Java Style Guide*. google.github.io/styleguide/javaguide.html. — *formatting and naming*
+153. Fagan. "Design and code inspections to reduce errors in program development." *IBM Systems Journal* 15(3), 1976. — *design and code inspections*
+154. Bacchelli & Bird. "Expectations, outcomes, and challenges of modern code review." ICSE 2013. — *what reviews find*
+155. Sadowski, Söderberg, Church, Sipko & Bacchelli. "Modern code review: a case study at Google." ICSE-SEIP 2018. — *review practice at scale*
+156. Google. *Engineering Practices Documentation* ("How to do a code review"). google.github.io/eng-practices. — *review standard*
+157. Google. *Java Style Guide*. google.github.io/styleguide/javaguide.html. — *formatting and naming*
 
 ## Java platform
 
-145. Gosling, Joy, Steele, Bracha, Buckley, Smith & Bierman. *The Java Language Specification, Java SE 21 Edition*. Oracle, 2023. — *language rules*
-146. Oracle. *Java SE 21 API Specification* (docs.oracle.com/en/java/javase/21/docs/api). — *collections contracts, `System.nanoTime`, `PriorityQueue`*
-147. OpenJDK source code (github.com/openjdk/jdk). — *how `HashMap`, `TreeMap`, `ArrayList` are implemented*
-148. Goetz, Peierls, Bloch, Bowbeer, Holmes & Lea. *Java Concurrency in Practice*. Addison-Wesley, 2006. — *thread-safety policies*
-149. Manson, Pugh & Adve. "The Java memory model." POPL 2005. — *happens-before*
-150. Lea. "A Java fork/join framework." ACM Java Grande 2000. — *parallel divide and conquer*
-151. Naftalin & Wadler. *Java Generics and Collections*. O'Reilly, 2006. — *wildcards, PECS*
-152. Oaks. *Java Performance*, 2nd ed. O'Reilly, 2020. — *JIT, GC, measuring*
-153. JEP 180: Handle Frequent HashMap Collisions with Balanced Trees (openjdk.org/jeps/180). — *tree bins in `HashMap`*
-154. JEP 395: Records; JEP 409: Sealed Classes; JEP 441: Pattern Matching for switch (openjdk.org/jeps). — *type-driven design in modern Java*
-155. JEP 431: Sequenced Collections (openjdk.org/jeps/431). — *`SequencedCollection` in Java 21*
-156. OpenJDK JMH, the Java Microbenchmark Harness (github.com/openjdk/jmh). — *measuring before optimizing*
-157. OpenJDK JOL, Java Object Layout (github.com/openjdk/jol). — *object sizes in `java-memory-model.md`*
+158. Gosling, Joy, Steele, Bracha, Buckley, Smith & Bierman. *The Java Language Specification, Java SE 21 Edition*. Oracle, 2023. — *language rules*
+159. Oracle. *Java SE 21 API Specification* (docs.oracle.com/en/java/javase/21/docs/api). — *collections contracts, `System.nanoTime`, `PriorityQueue`*
+160. OpenJDK source code (github.com/openjdk/jdk). — *how `HashMap`, `TreeMap`, `ArrayList` are implemented*
+161. Goetz, Peierls, Bloch, Bowbeer, Holmes & Lea. *Java Concurrency in Practice*. Addison-Wesley, 2006. — *thread-safety policies*
+162. Manson, Pugh & Adve. "The Java memory model." POPL 2005. — *happens-before*
+163. Lea. "A Java fork/join framework." ACM Java Grande 2000. — *parallel divide and conquer*
+164. Naftalin & Wadler. *Java Generics and Collections*. O'Reilly, 2006. — *wildcards, PECS*
+165. Oaks. *Java Performance*, 2nd ed. O'Reilly, 2020. — *JIT, GC, measuring*
+166. JEP 180: Handle Frequent HashMap Collisions with Balanced Trees (openjdk.org/jeps/180). — *tree bins in `HashMap`*
+167. JEP 395: Records; JEP 409: Sealed Classes; JEP 441: Pattern Matching for switch (openjdk.org/jeps). — *type-driven design in modern Java*
+168. JEP 431: Sequenced Collections (openjdk.org/jeps/431). — *`SequencedCollection` in Java 21*
+169. OpenJDK JMH, the Java Microbenchmark Harness (github.com/openjdk/jmh). — *measuring before optimizing*
+170. OpenJDK JOL, Java Object Layout (github.com/openjdk/jol). — *object sizes in `java-memory-model.md`*
 
 ## Security
 
-158. SEI CERT Oracle Coding Standard for Java (wiki.sei.cmu.edu/confluence/display/java). — *rule IDs in `security/`*
-159. Long, Mohindra, Seacord, Sutherland & Svoboda. *Java Coding Guidelines: 75 Recommendations for Reliable and Secure Programs*. Addison-Wesley, 2013. — *secure design guidance*
-160. Oracle. *Secure Coding Guidelines for Java SE* (oracle.com/java/technologies/javase/seccodeguide.html). — *Java-specific security rules*
-161. OWASP. *Top 10:2025*. — *web risk categories*
-162. MITRE. *2025 CWE Top 25 Most Dangerous Software Weaknesses* (cwe.mitre.org). — *CWE IDs*
-163. OWASP. *Application Security Verification Standard (ASVS)* and *Cheat Sheet Series* (cheatsheetseries.owasp.org). — *verification requirements, fixes*
-164. NIST. *SP 800-63B: Digital Identity Guidelines, Authentication and Lifecycle Management*. — *password storage and authentication*
-165. Crosby & Wallach. "Denial of service via algorithmic complexity attacks." USENIX Security 2003. — *hash flooding, worst-case inputs*
-166. Klink & Wälde. "Efficient denial of service attacks on web application platforms." 28C3, 2011. — *hash collision attacks in practice*
-167. Aumasson & Bernstein. "SipHash: a fast short-input PRF." INDOCRYPT 2012. — *keyed hashing against flooding*
+171. SEI CERT Oracle Coding Standard for Java (wiki.sei.cmu.edu/confluence/display/java). — *rule IDs in `security/`*
+172. Long, Mohindra, Seacord, Sutherland & Svoboda. *Java Coding Guidelines: 75 Recommendations for Reliable and Secure Programs*. Addison-Wesley, 2013. — *secure design guidance*
+173. Oracle. *Secure Coding Guidelines for Java SE* (oracle.com/java/technologies/javase/seccodeguide.html). — *Java-specific security rules*
+174. OWASP. *Top 10:2025*. — *web risk categories*
+175. MITRE. *2025 CWE Top 25 Most Dangerous Software Weaknesses* (cwe.mitre.org). — *CWE IDs*
+176. OWASP. *Application Security Verification Standard (ASVS)* and *Cheat Sheet Series* (cheatsheetseries.owasp.org). — *verification requirements, fixes*
+177. NIST. *SP 800-63B: Digital Identity Guidelines, Authentication and Lifecycle Management*. — *password storage and authentication*
+178. Crosby & Wallach. "Denial of service via algorithmic complexity attacks." USENIX Security 2003. — *hash flooding, worst-case inputs*
+179. Klink & Wälde. "Efficient denial of service attacks on web application platforms." 28C3, 2011. — *hash collision attacks in practice*
+180. Aumasson & Bernstein. "SipHash: a fast short-input PRF." INDOCRYPT 2012. — *keyed hashing against flooding*
 
 ## Courses and online references
 
-168. MIT 6.006 *Introduction to Algorithms* (MIT OpenCourseWare, Spring 2020). — *lecture notes and problem sets*
-169. MIT 6.851 *Advanced Data Structures*, Demaine (MIT OpenCourseWare, Spring 2012). — *persistence, dynamic optimality, succinct structures*
-170. Stanford CS166 *Data Structures* (web.stanford.edu/class/cs166). — *range queries, amortization, randomized structures*
-171. Princeton *Algorithms*, Parts I–II, Sedgewick & Wayne (Coursera) and algs4.cs.princeton.edu. — *Java code and visual traces*
-172. Black (ed.). *Dictionary of Algorithms and Data Structures*. NIST (xlinux.nist.gov/dads). — *definitions*
-173. CP-Algorithms (cp-algorithms.com). — *implementations of advanced structures and algorithms*
-174. VisuAlgo (visualgo.net), Halim et al. — *animations to accompany explanations*
-175. Galles. *Data Structure Visualizations*, University of San Francisco (cs.usfca.edu/~galles/visualization). — *step-by-step animations*
-176. OpenDSA (opendsa.org). — *interactive DS&A textbook*
+181. MIT 6.006 *Introduction to Algorithms* (MIT OpenCourseWare, Spring 2020). — *lecture notes and problem sets*
+182. MIT 6.851 *Advanced Data Structures*, Demaine (MIT OpenCourseWare, Spring 2012). — *persistence, dynamic optimality, succinct structures*
+183. Stanford CS166 *Data Structures* (web.stanford.edu/class/cs166). — *range queries, amortization, randomized structures*
+184. Princeton *Algorithms*, Parts I–II, Sedgewick & Wayne (Coursera) and algs4.cs.princeton.edu. — *Java code and visual traces*
+185. Black (ed.). *Dictionary of Algorithms and Data Structures*. NIST (xlinux.nist.gov/dads). — *definitions*
+186. CP-Algorithms (cp-algorithms.com). — *implementations of advanced structures and algorithms*
+187. VisuAlgo (visualgo.net), Halim et al. — *animations to accompany explanations*
+188. Galles. *Data Structure Visualizations*, University of San Francisco (cs.usfca.edu/~galles/visualization). — *step-by-step animations*
+189. OpenDSA (opendsa.org). — *interactive DS&A textbook*

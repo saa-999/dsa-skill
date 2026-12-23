@@ -13,7 +13,7 @@ on), so they can call the package-private `checkInvariants()` methods. `dsa.test
 | `dsa.hash` | Separate-chaining and linear-probing hash maps, LRU cache, Bloom filter |
 | `dsa.tree` | Binary tree traversals, BST, AVL, left-leaning Red-Black, B-Tree, Trie, Segment tree, Fenwick tree |
 | `dsa.heap` | Binary heap / priority queue |
-| `dsa.graph` | Weighted graph, BFS/DFS/Dijkstra/topological sort/Kruskal/Prim, Union-Find |
+| `dsa.graph` | Weighted graph, compressed rows, bit matrix and computed graphs; BFS/DFS/Dijkstra/topological sort/Kruskal/Prim, Union-Find; 0-1 BFS, Bellman–Ford, DAG paths, Floyd–Warshall, A*; strong components, bridges, articulation points, bipartite check, Euler path, lowest common ancestor; maximum flow and minimum cut, matching, colouring, PageRank, travelling salesman |
 | `dsa.algo` | Eight sorting algorithms, binary search variants, a small sort benchmark, dynamic programming (knapsack, coins, LCS, edit distance, LIS, matrix chain, Kadane) |
 | `dsa.casestudies` | Eight design case studies, each designed before coding (see `references/examples/design-case-studies.md`): leaderboard (order-statistic treap), sliding-window and token-bucket rate limiters, autocomplete trie with cached top-k, versioned key-value store, interval set, LFU cache, running median, timer queue with lazy cancellation |
 | `dsa.patterns.*` | The 23 GoF patterns, each tied to a data-structure example |

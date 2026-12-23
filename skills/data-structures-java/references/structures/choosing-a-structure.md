@@ -53,7 +53,8 @@ Use this when the right structure is not obvious. Then open the structure's own 
 | Many range sums with updates | Fenwick tree |
 | Range min/max with updates | segment tree |
 | Connectivity as edges are added | Union-Find |
-| Shortest path / dependencies / networks | graph + BFS / Dijkstra / topological sort |
+| Shortest path / dependencies / networks | graph + BFS / Dijkstra / topological sort; the full table is in `graph-types.md` §3 |
+| Assign people to tasks, find a bottleneck | bipartite matching, maximum flow (`../algorithms/graph-algorithms.md`) |
 | Scheduling by time | heap (priority queue) |
 | Database index on disk | B+ tree |
 | Nearest points | k-d tree (low dimensions), spatial index |
