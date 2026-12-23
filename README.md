@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="java-dsa-skill logo: a binary tree with one search path highlighted" width="180">
 </p>
 
-# java-dsa-skill
+#dsa-skill
 
 A Claude skill for data structures in Java. It makes Claude design before it codes: understand the problem, cost at
 least two candidate designs, decide, write down the invariants and pass a design review, and only then write the Java.
