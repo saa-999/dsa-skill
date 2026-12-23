@@ -10,12 +10,15 @@ permissions:
 
 jobs:
   java:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         java: ["17", "21"]
     defaults:
       run:
+        shell: bash
         working-directory: skills/data-structures-java/code
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +31,22 @@ jobs:
       - name: Run tests
         run: java -cp out dsa.tests.AllTests
 
+  ibrah:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run tests
+        shell: bash
+        run: node --test skills/ibrah/tests/*.test.mjs
+
   plugin-manifest:
     runs-on: ubuntu-latest
     steps:
@@ -36,3 +55,4 @@ jobs:
         run: |
           python3 -m json.tool .claude-plugin/plugin.json > /dev/null
           python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool hooks/hooks.json > /dev/null

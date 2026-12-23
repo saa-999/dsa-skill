@@ -1,12 +1,16 @@
 ---
 name: data-structures-java
-description: Saud's data structures and clean-code skill for Java. Use when explaining, choosing, designing, writing or reviewing data structures, algorithms, Big O and their math, Java class and project design, design approaches and design documents, the 23 GoF design patterns, worked examples and design case studies, secure coding (122 known weaknesses with vulnerable and fixed code), or when critiquing code.
+description: Saud's data structures and clean-code skill for any programming language, with Java as the reference language for its examples. Use when explaining, choosing, designing, writing or reviewing data structures, algorithms, Big O and their math, class and project design, design approaches and design documents, the 23 GoF design patterns, worked examples and design case studies, secure coding (122 known weaknesses with vulnerable and fixed code), or when critiquing code.
 ---
 
-# Data Structures in Java — map of the skill
+# Data Structures — map of the skill
 
 This file is a map. It holds the rules that always apply and tells you which file to open.
 Do not load every file. Open only the files the current question needs.
+
+**This skill is for every language.** The examples are in Java because it shows contracts, types and visibility clearly.
+Answer in the language of the user's project; use Java only when no other language is visible. How to carry a design over,
+and which traps change on the way: `references/foundations/languages.md`.
 
 All paths below are relative to this skill's folder.
 
@@ -21,8 +25,9 @@ All paths below are relative to this skill's folder.
    `references/design/design-approaches.md` and `references/structures/choosing-a-structure.md`.
 2. **Show the math when it matters.** Any Big O claim beyond the obvious gets a one-line justification
    (a recurrence, a sum, or an amortized argument). Tools are in `references/foundations/math-toolkit.md`.
-3. **Write code the way this skill's code is written.** Java 17+, generics, interfaces for the abstract data type,
-   invariants checked, inputs validated, no raw types, English comments that explain *why*, not *what*.
+3. **Write code the way this skill's code is written**, in the idiom of the target language: an interface for the abstract
+   data type, invariants checked, inputs validated, English comments that explain *why*, not *what*.
+   In Java that means Java 17+, generics and no raw types.
    Full conventions: `references/design/project-structure.md` and `references/design/class-design.md`.
 4. **Security is part of correctness.** Every piece of code that touches input, sizes, indexes, files, threads,
    hashing or serialization is checked against `references/security/index.md`.
@@ -58,6 +63,7 @@ All paths below are relative to this skill's folder.
 | Graphs, BFS, DFS, Dijkstra, topological sort, MST | `references/structures/graphs.md` | `dsa/graph/Graph.java`, `GraphAlgorithms.java` |
 | Union-Find (disjoint sets) | `references/structures/disjoint-set.md` | `dsa/graph/DisjointSet.java` |
 | k-d trees, suffix arrays, bitsets, persistent structures, ropes | `references/structures/specialized.md` | — (uses JDK where possible) |
+| **Any language other than Java**: porting a design, the matching library type, traps that change (heap direction, sort stability, overflow, recursion) | `references/foundations/languages.md` | — |
 | Which JDK class to use and how it works inside | `references/structures/java-collections.md` | — |
 | Picking the right structure for a problem | `references/structures/choosing-a-structure.md` | — |
 | Sorting algorithms, stability, comparing sorts | `references/algorithms/sorting.md` | `dsa/algo/Sorts.java`, `SortBenchmark.java` |
@@ -94,7 +100,8 @@ Use this order, and skip parts the question does not need:
 4. The math behind the key bounds.
 5. Strengths, weaknesses, and when *not* to use it.
 6. Common bugs and security traps.
-7. The Java code (from `code/` — read the file, do not rewrite it from memory), then walk through the important parts.
+7. The code: for Java, from `code/` (read the file, do not rewrite it from memory); for another language, port that file with
+   `references/foundations/languages.md`. Then walk through the important parts.
 8. A short self-critique or a question that checks understanding.
 
 ## How to write new code with this skill

@@ -63,7 +63,7 @@ Kahn's algorithm: repeatedly remove a vertex with in-degree 0. If vertices remai
 detects cycles (`hasDirectedCycle`). DFS alternative: reverse postorder. Uses: build systems, course prerequisites,
 task scheduling, spreadsheet recalculation, dependency resolution (and cycle reporting) in package managers.
 
-## 6. Minimum spanning trees (undirected, connected)
+## 6. Minimum spanning trees (undirected)
 
 **Cut property:** for any partition of the vertices, the lightest edge crossing it belongs to some MST. Both classic
 algorithms are applications of it.
@@ -71,6 +71,11 @@ algorithms are applications of it.
   O(E log E). Stops after V − 1 edges.
 - **Prim (lazy):** grow one tree; always add the lightest edge leaving it (priority queue of edges). O(E log E).
   The eager version with an indexed heap is O(E log V).
+
+**Disconnected input:** there is no spanning tree, only a minimum spanning *forest* with V − (number of components) edges.
+Both methods here return that forest. A Prim that starts once from vertex 0 silently returns only that vertex's
+component, so check the edge count against V − 1 when the caller needs one connected tree.
+
 Uses: network design, clustering (stop Kruskal early), approximation for the travelling salesman problem.
 
 ## 7. Other algorithms worth knowing (not implemented here)
@@ -96,4 +101,4 @@ Eulerian path (Hierholzer). Travelling salesman and Hamiltonian path are NP-hard
 2. Are traversals iterative or provably shallow?
 3. Does the chosen shortest-path algorithm match the weight constraints?
 4. Are vertex indices validated at the boundary?
-5. Is the output (paths, trees) checked: V − 1 edges in a spanning tree, paths reconstructed from parents?
+5. Is the output (paths, trees) checked: V − 1 edges in a spanning tree (fewer means the graph is disconnected), paths reconstructed from parents?
