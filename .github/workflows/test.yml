@@ -31,7 +31,7 @@ jobs:
       - name: Run tests
         run: java -cp out dsa.tests.AllTests
 
-  ibrah:
+  node:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -45,7 +45,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Run tests
         shell: bash
-        run: node --test skills/ibrah/tests/*.test.mjs
+        run: node --test skills/ibrah/tests/*.test.mjs evals/agents/tests/*.test.mjs
 
   plugin-manifest:
     runs-on: ubuntu-latest

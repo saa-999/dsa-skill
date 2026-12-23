@@ -127,6 +127,37 @@ Use this order, and skip parts the question does not need:
 **How the answer looks:** design first (assumed requirements, candidate table, decision, invariants), then the code,
 then the self-critique. `references/examples/design-case-studies.md` shows eight complete examples of this shape.
 
+## Twenty specialists
+
+`agents/` holds twenty short briefs, one per job. When the skill is installed as a Claude Code plugin, they are real agents named
+`java-dsa-skill:<name>`, and `/java-dsa-skill:team` picks three to six of them for a task and merges their reports. Everywhere
+else, open `agents/<name>.md` and follow it as your own brief, or give it to a general agent.
+
+| Agent | Job | May change files |
+|---|---|---|
+| `problem-framer` | Goal, sizes, limits, contradictions and open questions | no |
+| `structure-selector` | Three candidate structures, costed on the real operations | no |
+| `graph-modeler` | Vertex, edge, representation and algorithm | no |
+| `api-designer` | Contracts, errors, retries, limits, room to change | no |
+| `design-skeptic` | Attacks a design before it is built | no |
+| `implementer` | Code that meets a contract, proved by running it | yes |
+| `test-engineer` | Tests that find bugs | yes |
+| `debugger` | The root cause, then the fix | yes |
+| `refactorer` | Better shape, same behaviour | yes |
+| `clean-code-reviewer` | Equality, exposed state, errors, structure (S04, S05) | no |
+| `complexity-prover` | Proves or disproves a claimed cost | no |
+| `performance-engineer` | Measures, changes one thing, measures again | yes |
+| `memory-analyst` | Leaks, growth without a limit, layout | no |
+| `os-internals` | What the operating system really promises | no |
+| `concurrency-auditor` | Races, deadlocks, lost updates (S06) | no |
+| `injection-auditor` | Untrusted input that gets executed (S01, S07, S11) | no |
+| `crypto-auth-auditor` | Who may do what, and secrets (S09, S10, S12) | no |
+| `resource-abuse-auditor` | Small requests with a large cost (S02, S03, S08) | no |
+| `supply-chain-auditor` | What enters the build (S13) | no |
+| `lesson-keeper` | Keeps the ibrah lessons useful | lessons only |
+
+Use one specialist for a narrow question and the team for a wide one. For a quick question, answer it yourself.
+
 ## Sources this skill is built on
 
 Full list with what each is used for: `references/sources.md` (176 books, papers, specifications and courses). The main ones:

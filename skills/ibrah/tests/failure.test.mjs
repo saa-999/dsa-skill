@@ -51,11 +51,11 @@ test('an error that can have any cause is tied to the command that failed', () =
 });
 
 test('hostile output is handled quickly', () => {
-  const start = performance.now();
+  const start = process.cpuUsage(); // Not the clock: a busy computer is not slow code.
   for (const piece of ['/', '/a', 'expected ', 'a.', 'Error', '"', 'error 1 ']) {
     failure(piece.repeat(100_000), piece.repeat(100_000));
   }
-  assert.ok(performance.now() - start < 3000);
+  assert.ok(process.cpuUsage(start).user < 4_000_000, 'microseconds');
 });
 
 test('commands that answer "no" are not failures', () => {

@@ -14,6 +14,9 @@ The examples are in Java because it shows contracts and types clearly. The skill
 and [`languages.md`](skills/data-structures-java/references/foundations/languages.md) lists what changes when a design
 moves to Python, C++, JavaScript, C#, Go or Rust.
 
+As a Claude Code plugin it also brings [twenty specialist agents and a team command](#twenty-agents-and-a-team), and
+[a program that learns from failures](#ibrah-lessons-from-failures).
+
 The skill has three parts. `SKILL.md` is a short map that tells the model which file to open for a question. The
 `references/` folder holds 51 explanation files, including a list of 176 sources. The `code/` folder is a separate Java 17 project with real
 implementations and tests, so the model reads working code instead of writing it from memory.
@@ -36,6 +39,47 @@ The Java code compiles on Java 17 and later with no warnings under `-Xlint:all`.
 seconds, and the randomized tests compare each structure against its JDK counterpart (`ArrayList`, `HashMap`,
 `TreeMap`, `PriorityQueue` and others). Dynamic programming answers and the design case studies, which have no JDK
 counterpart, are compared against brute-force models on random inputs.
+
+## Twenty agents and a team
+
+The plugin installs twenty specialists. Each has one job, its own method and only the tools that job needs: fourteen can only read
+files. Ask for one by name ("use the debugger agent"), or type `/java-dsa-skill:team` and describe the task: it picks three to
+six of them, tells you which and why, checks every serious finding in the code itself, and gives you one report.
+
+| Agent | Job | The mistake it had to deal with in its test |
+|---|---|---|
+| `problem-framer` | Goal, sizes, limits, contradictions | A request that needs 39 billion events in 4 GB of memory |
+| `structure-selector` | Costs three candidate structures | C#: a priority queue that must also cancel by id |
+| `graph-modeler` | Vertex, edge, representation, algorithm | Python: Dijkstra with a limit on stops |
+| `api-designer` | Contracts, errors, retries, limits | TypeScript: a payment that is charged twice after a timeout |
+| `design-skeptic` | Attacks a design before it is built | A permission cache that keeps removed users for 30 minutes |
+| `implementer` | Code that meets a contract | Java: a contract with traps, such as lengths that overflow |
+| `test-engineer` | Tests that find bugs | Python: a function whose only test uses a case that works |
+| `debugger` | The root cause, then the fix | Python: a discount written into a shared cache |
+| `refactorer` | Better shape, same behaviour | JavaScript: a result that looks wrong and must be kept |
+| `clean-code-reviewer` | Equality, exposed state, errors, structure | Java: `equals` without `hashCode` |
+| `complexity-prover` | Proves or disproves a claimed cost | Python: slicing that turns O(n) into O(n²) |
+| `performance-engineer` | Measures, changes one thing, measures again | JavaScript: a hidden copy next to an ugly but harmless loop |
+| `memory-analyst` | Leaks and growth without a limit | TypeScript: a listener that is never removed |
+| `os-internals` | What the operating system really promises | C: a file replaced without `fsync` |
+| `concurrency-auditor` | Races, deadlocks, lost updates | Go: two locks taken in opposite order, in two files |
+| `injection-auditor` | Input that gets executed | PHP: a sort field that reaches `ORDER BY` |
+| `crypto-auth-auditor` | Who may do what, and secrets | Python: a download that skips the owner check |
+| `resource-abuse-auditor` | Small requests with a large cost | Rust: 4 bytes that reserve 4 GB |
+| `supply-chain-auditor` | What enters the build | GitHub Actions: a stranger's code runs with secrets |
+| `lesson-keeper` | Looks after the ibrah lessons | A shared lesson that tells Claude to run a script |
+
+In two rounds of real Claude Code sessions (Claude Haiku 5.5) the agents passed 39 of 40 runs. The one that failed was corrected and
+passed three more. The same tasks went to Claude without the plugin, and **on projects this small it did just as
+well**: 37 of 38 runs for each side on the tasks both could do. The specialists raised fewer serious
+findings for the same code, 34 against 55, and most of them cannot change your files. Whether a team finds more in a large
+project has not been tested yet. For a small one, a single review costs a quarter as much, and the team command tells you so.
+
+The agents and the team command need the plugin install. With `npx skills` or a manual copy, Claude can still follow the same briefs
+from the skill's `agents/` folder.
+
+The [full record](docs/agents-trial.md) has the results, the method and its limits. `node evals/agents/run.mjs` repeats the test; it
+starts paid sessions.
 
 ## ibrah: lessons from failures
 
@@ -144,6 +188,7 @@ Once installed, Claude loads the skill when a question matches it. Some examples
 - "Which GoF pattern fits this code, and is it over-engineered?"
 - "Design a leaderboard with rank queries. Show me the alternatives before any code."
 - "Give me three ways to design an LFU cache and compare them."
+- "/java-dsa-skill:team review this service before we open it to the public. Report only."
 
 ## Running the Java code
 
@@ -158,17 +203,17 @@ java -cp out dsa.algo.SortBenchmark
 PowerShell users should see `code/README.md` for the equivalent commands. The folder is also a plain Maven project, so
 IntelliJ IDEA, Eclipse and VS Code open it directly.
 
-The tests for `ibrah` need only Node.js. From the repository root:
+The tests for `ibrah` and the agents need only Node.js. From the repository root:
 
 ```bash
-node --test skills/ibrah/tests/*.test.mjs
+node --test skills/ibrah/tests/*.test.mjs evals/agents/tests/*.test.mjs
 ```
 
 ## About the vulnerable examples
 
 The `dsa.security` package contains code with security flaws on purpose. Each `vulnerable…` method sits next to a
 `fixed…` method so the difference is easy to study. Those methods exist to teach; do not copy them into real software.
-See [SECURITY.md](SECURITY.md).
+The small projects under `evals/agents/cases` also contain mistakes on purpose, to test the agents. See [SECURITY.md](SECURITY.md).
 
 ## Sources
 

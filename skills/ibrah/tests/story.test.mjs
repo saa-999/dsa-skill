@@ -168,3 +168,15 @@ test('where only the last message is delivered, the full answer is asked for aga
   box.fail('node y.js', "Error: Cannot find module 'b'");
   assert.match(box.hook('Stop').additionalContext, /final answer again/);
 });
+
+test('an agent sees the lessons for its job first, whatever its plugin is called', (t) => {
+  const box = sandbox(t);
+  const ids = ['java', 'debugger', 'git'].map((tag, i) => {
+    box.fail(`tool${i} run`, `Error: Cannot find ${tag}`);
+    return lessonId(box.run('add', '--from', pendingId(box), ...LESSON.with(1, `Lesson about ${tag}`), '--tags', tag));
+  });
+  const shown = box.hook('SubagentStart', { agent_type: 'java-dsa-skill:debugger' }).additionalContext;
+  const order = ids.toSorted((a, b) => shown.indexOf(a) - shown.indexOf(b));
+  assert.equal(order[0], ids[1], shown);
+  assert.equal(order[2], ids[0], 'the plugin name is not a job: without the tag, the newest lesson comes first');
+});

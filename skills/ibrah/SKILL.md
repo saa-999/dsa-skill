@@ -49,7 +49,8 @@ A good lesson lets someone who never saw the failure avoid it.
 - **Fix** is what to do next time, in general terms, and you saw it work.
 - **Detect** is the earliest sign: a check, a test, a question to ask before writing the code.
 - One lesson, one cause. Two causes are two lessons.
-- **Tags** decide which agent sees it first. Use the job: `debugger`, `concurrency`, `security`, `test`, `design`.
+- **Tags** decide which agent sees it first: use a word from the agent's name, such as `debugger`, `test`, `design`, `memory`,
+  `performance`, `concurrency`, `injection`, `crypto`, `auth` or `supply`.
 - Write in the user's language, with code names in English. Leave out secrets, names and personal data.
 
 ## Rules

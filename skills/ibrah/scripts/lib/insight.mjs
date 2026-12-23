@@ -64,7 +64,8 @@ export function failuresToAskAbout(lessons, events, { session, agent }) {
  * for a language this project does not use; without a language (git, the shell, a way of working) it applies everywhere.
  */
 export function rankLessons(lessons, events, { languages, agentType = '' }) {
-  const agentWords = new Set(agentType.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  // A plugin's agent is called "plugin-name:debugger". Only its own name says what it does.
+  const agentWords = new Set(agentType.split(':').at(-1).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
   return usableLessons(lessons)
     .filter((lesson) => lesson.scope === 'project' || lesson.languages.length === 0
       || lesson.languages.some((name) => languages.has(name)))

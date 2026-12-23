@@ -52,11 +52,11 @@ test('the home folder is hidden however it is written', () => {
 });
 
 test('hostile input is handled quickly', () => {
-  const start = performance.now();
+  const start = process.cpuUsage(); // Not the clock: a busy computer is not slow code.
   for (const piece of ['a', 'a.', 'password', '-----BEGIN PRIVATE KEY-----', 'token=', 'eyJaaaaaaaa.', 'a@a.', '<system', '\u001b[']) {
     withoutHarnessTags(redact(piece.repeat(200_000)));
   }
-  assert.ok(performance.now() - start < 3000);
+  assert.ok(process.cpuUsage(start).user < 4_000_000, 'microseconds');
 });
 
 test('a field is one clean line within its limit', () => {

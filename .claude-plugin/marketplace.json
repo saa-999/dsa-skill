@@ -7,7 +7,7 @@
     {
       "name": "java-dsa-skill",
       "source": ".",
-      "description": "Data structures and clean code for any language, designed before they are coded, with Java as the reference language: a required design phase, 21 design approaches, 8 tested design case studies and 36 worked examples, Big O and its math, tested implementations, the 23 GoF patterns, 122 security weaknesses with vulnerable and fixed code, a code-review style, and 176 cited sources. Includes ibrah, which uses Claude Code hooks (Node.js 20+) to learn from failed commands.",
+      "description": "Data structures and clean code for any language, designed before they are coded, with Java as the reference language: a required design phase, 21 design approaches, 8 tested design case studies and 36 worked examples, Big O and its math, tested implementations, the 23 GoF patterns, 122 security weaknesses with vulnerable and fixed code, a code-review style, and 176 cited sources. Includes 20 specialist agents with a team command, and ibrah, which uses Claude Code hooks (Node.js 20+) to learn from failed commands.",
       "category": "development"
     }
   ]
