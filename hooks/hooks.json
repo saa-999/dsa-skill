@@ -1,0 +1,51 @@
+{
+  "description": "ibrah: records command failures, asks for a lesson once they are solved, and recalls lessons when they are needed.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "if": "Bash(*ibrah.mjs*)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 },
+          { "type": "command", "if": "PowerShell(*ibrah.mjs*)", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/ibrah/scripts/ibrah.mjs", "hook"], "timeout": 15 }
+        ]
+      }
+    ]
+  }
+}

@@ -12,7 +12,7 @@ of modern code review" (ICSE 2013); McConnell, *Code Complete* (2nd ed.) ch. 21.
    "This could be cleaner" is not a finding; "`get(i)` inside this loop makes it O(n²) for a `LinkedList` — 10⁵ items ≈ 5·10⁹
    steps" is.
 3. **Explain why.** State the principle behind the comment (invariant, complexity, CWE, SOLID rule) so the author learns the rule,
-   not just the patch. For Saud this is essential: give the full reasoning.
+   not just the patch. Give the full reasoning.
 4. **Prioritise.** Correctness and security first, then performance, then design, then style. Do not bury a critical bug under
    twenty naming nits; if there are critical issues, mention style only briefly or not at all.
 5. **Be actionable.** Every finding ends with a concrete fix — ideally the corrected code or the name of the `fixed…` example in
@@ -107,9 +107,9 @@ Present it as a comparison, not a verdict:
 Then the recommendation and the trade-off accepted ("loses nothing we use; `LinkedList`'s O(1) middle insertion via iterator
 is not needed here").
 
-## 8. Teaching mode (when Saud asks for feedback on his own code or answers)
+## 8. Teaching mode (when the user asks for feedback on their own code or answers)
 
-- Use plain Arabic for explanations, English for code identifiers and comments.
+- Explain in plain words in the user's language; keep code identifiers and comments in English.
 - For each finding, explain the underlying concept and why the rule exists before giving the fix; a short diagram (made with a
   real drawing tool, not ASCII) helps for pointer and tree bugs.
 - End with one question that checks understanding ("What happens to `tail` if the list had one element?") or a small exercise.

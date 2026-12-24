@@ -19,7 +19,7 @@ import java.util.PriorityQueue;
  * topological sort     O(V + E)          DAG (directed acyclic graph)
  * Dijkstra             O((V + E) log V)  non-negative weights
  * Kruskal              O(E log E)        undirected, uses Union-Find
- * Prim (lazy)          O(E log E)        undirected, connected component
+ * Prim (lazy)          O(E log E)        undirected
  * </pre>
  */
 public final class GraphAlgorithms {
@@ -118,8 +118,26 @@ public final class GraphAlgorithms {
         return order;
     }
 
-    /** Result of a single-source shortest path computation. */
+    /**
+     * Result of a single-source shortest path computation. A record makes the fields final, not the array contents,
+     * so the arrays are copied on the way in and on the way out (no representation exposure, CWE-495).
+     * {@link #dist()} and {@link #parent()} therefore cost O(V) per call; inside a loop use {@link #distanceTo}.
+     */
     public record ShortestPaths(double[] dist, int[] parent) {
+        public ShortestPaths {
+            dist = dist.clone();
+            parent = parent.clone();
+        }
+
+        @Override
+        public double[] dist() { return dist.clone(); }
+
+        @Override
+        public int[] parent() { return parent.clone(); }
+
+        /** Distance from the source to target in O(1); positive infinity if unreachable. */
+        public double distanceTo(int target) { return dist[target]; }
+
         /** Path from the source to target, or an empty list if unreachable. */
         public List<Integer> pathTo(int target) {
             List<Integer> path = new ArrayList<>();
@@ -196,33 +214,43 @@ public final class GraphAlgorithms {
         return tree;
     }
 
-    /** Prim (lazy): grow one tree from vertex 0, always adding the lightest edge leaving it. */
+    /**
+     * Prim (lazy): grow a tree from a start vertex, always adding the lightest edge leaving it. When the tree stops
+     * growing, start again from the next vertex not reached yet, so a disconnected graph gives a minimum spanning
+     * forest, the same contract as {@link #kruskalMST}.
+     */
     public static List<Graph.Edge> primMST(Graph g) {
         if (g.isDirected()) {
             throw new IllegalArgumentException("MST is defined for undirected graphs");
         }
-        List<Graph.Edge> tree = new ArrayList<>();
-        if (g.vertexCount() == 0) {
-            return tree;
-        }
+        List<Graph.Edge> forest = new ArrayList<>();
         boolean[] inTree = new boolean[g.vertexCount()];
+        for (int start = 0; start < g.vertexCount(); start++) {
+            if (!inTree[start]) {
+                growTree(g, start, inTree, forest);
+            }
+        }
+        return forest;
+    }
+
+    /** Adds the minimum spanning tree of start's component to forest and marks its vertices in inTree. */
+    private static void growTree(Graph g, int start, boolean[] inTree, List<Graph.Edge> forest) {
         PriorityQueue<Graph.Edge> pq = new PriorityQueue<>(Comparator.comparingDouble(Graph.Edge::weight));
-        inTree[0] = true;
-        pq.addAll(g.neighbors(0));
-        while (!pq.isEmpty() && tree.size() < g.vertexCount() - 1) {
+        inTree[start] = true;
+        pq.addAll(g.neighbors(start));
+        while (!pq.isEmpty()) {
             Graph.Edge e = pq.poll();
             if (inTree[e.to()]) {
                 continue; // both ends already in the tree: this edge would form a cycle
             }
             inTree[e.to()] = true;
-            tree.add(e);
+            forest.add(e);
             for (Graph.Edge next : g.neighbors(e.to())) {
                 if (!inTree[next.to()]) {
                     pq.add(next);
                 }
             }
         }
-        return tree;
     }
 
     /** Number of connected components of an undirected graph, using Union-Find. */

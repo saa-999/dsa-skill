@@ -18,7 +18,7 @@ The code in this repository is educational material. It is provided as is, witho
 
 If a `fixed…` method is still vulnerable, or any other part of the code has a security flaw that is not labelled as
 intentional, please report it privately through GitHub's
-[security advisory form](https://github.com/saa-999/java-dsa-skill/security/advisories/new) instead of opening a public issue.
+[security advisory form](https://github.com/saa-999/dsa-skill/security/advisories/new) instead of opening a public issue.
 Include the file, the method and a short description of the attack.
 
 Mistakes in the explanations, such as a wrong CWE number or an outdated recommendation, can go in a normal issue.

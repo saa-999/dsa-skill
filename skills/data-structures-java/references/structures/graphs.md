@@ -4,6 +4,9 @@ Code: `code/src/main/java/dsa/graph/Graph.java`, `GraphAlgorithms.java`, `Disjoi
 Sources: CLRS ch. 20–23 (4th ed.; ch. 22–25 in 3rd ed.); Sedgewick & Wayne ch. 4; Dijkstra (1959); Kruskal (1956); Prim (1957);
 Kahn, "Topological sorting of large networks" (1962); Tarjan (1972) on DFS algorithms.
 
+Not sure whether the problem is a graph, or which type and representation fits: `graph-types.md`. Seventeen more algorithms, from A* to
+maximum flow: `../algorithms/graph-algorithms.md`.
+
 ## 1. Vocabulary
 
 Graph G = (V, E). Directed or undirected; weighted or unweighted; simple (no self-loops or parallel edges) or not.
@@ -42,12 +45,12 @@ when popped. Recursive DFS on a long path (V = 10⁵–10⁶) overflows the stac
 | Algorithm | Graph | Time | Notes |
 |---|---|---|---|
 | BFS | unweighted | O(V + E) | edge counts |
-| 0-1 BFS | weights 0 or 1 | O(V + E) | deque: push 0-edges to the front |
+| 0-1 BFS | weights 0 or 1 | O(V + E) | `ShortestPathAlgorithms.zeroOneBfs` |
 | Dijkstra (binary heap) | non-negative weights | O((V + E) log V) | `GraphAlgorithms.dijkstra` |
-| Bellman–Ford | negative weights allowed | O(V·E) | detects negative cycles (one more relaxation round still improves) |
-| DAG relaxation | DAG, any weights | O(V + E) | relax in topological order |
-| Floyd–Warshall | all pairs | O(V³) time, O(V²) space | dense graphs, small V |
-| A* | with a heuristic | depends on heuristic | admissible heuristic (never overestimates) ⇒ optimal |
+| Bellman–Ford | negative weights allowed | O(V·E) | `ShortestPathAlgorithms.bellmanFord`; one more round that still improves reveals a negative cycle |
+| DAG relaxation | DAG, any weights | O(V + E) | `ShortestPathAlgorithms.dagPaths` |
+| Floyd–Warshall | all pairs | O(V³) time, O(V²) space | `ShortestPathAlgorithms.floydWarshall`; small V |
+| A* | with a heuristic | depends on heuristic | `AStar.search`; admissible heuristic (never overestimates) ⇒ optimal |
 
 **Why Dijkstra needs non-negative weights:** when the vertex with the smallest tentative distance is removed from the
 queue, every other path to it passes through vertices that are at least as far, and non-negative edges can only add
@@ -63,7 +66,7 @@ Kahn's algorithm: repeatedly remove a vertex with in-degree 0. If vertices remai
 detects cycles (`hasDirectedCycle`). DFS alternative: reverse postorder. Uses: build systems, course prerequisites,
 task scheduling, spreadsheet recalculation, dependency resolution (and cycle reporting) in package managers.
 
-## 6. Minimum spanning trees (undirected, connected)
+## 6. Minimum spanning trees (undirected)
 
 **Cut property:** for any partition of the vertices, the lightest edge crossing it belongs to some MST. Both classic
 algorithms are applications of it.
@@ -71,14 +74,17 @@ algorithms are applications of it.
   O(E log E). Stops after V − 1 edges.
 - **Prim (lazy):** grow one tree; always add the lightest edge leaving it (priority queue of edges). O(E log E).
   The eager version with an indexed heap is O(E log V).
+
+**Disconnected input:** there is no spanning tree, only a minimum spanning *forest* with V − (number of components) edges.
+Both methods here return that forest. A Prim that starts once from vertex 0 silently returns only that vertex's
+component, so check the edge count against V − 1 when the caller needs one connected tree.
+
 Uses: network design, clustering (stop Kruskal early), approximation for the travelling salesman problem.
 
-## 7. Other algorithms worth knowing (not implemented here)
+## 7. Beyond the core
 
-Strongly connected components (Tarjan, Kosaraju) O(V + E); bridges and articulation points (DFS low-link) O(V + E);
-bipartite check (BFS 2-colouring); maximum flow (Edmonds–Karp O(V E²), Dinic); bipartite matching (Hopcroft–Karp);
-Eulerian path (Hierholzer). Travelling salesman and Hamiltonian path are NP-hard: exact solutions need exponential time
-(bitmask DP O(2^V · V²)) or approximations.
+Strong components, bridges, articulation points, bipartite check, Euler path, lowest common ancestor, maximum flow, minimum cut, matching,
+colouring, PageRank and the travelling salesman are implemented and explained in `../algorithms/graph-algorithms.md`.
 
 ## 8. Traps
 
@@ -96,4 +102,4 @@ Eulerian path (Hierholzer). Travelling salesman and Hamiltonian path are NP-hard
 2. Are traversals iterative or provably shallow?
 3. Does the chosen shortest-path algorithm match the weight constraints?
 4. Are vertex indices validated at the boundary?
-5. Is the output (paths, trees) checked: V − 1 edges in a spanning tree, paths reconstructed from parents?
+5. Is the output (paths, trees) checked: V − 1 edges in a spanning tree (fewer means the graph is disconnected), paths reconstructed from parents?

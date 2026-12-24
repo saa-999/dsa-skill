@@ -24,6 +24,13 @@ public final class AllTests {
         run("tree", dsa.tree.TreeTests::run);
         run("heap", dsa.heap.HeapTests::run);
         run("graph", dsa.graph.GraphTests::run);
+        run("graph paths", dsa.graph.ShortestPathTests::run);
+        run("connectivity", dsa.graph.ConnectivityTests::run);
+        run("optimization", dsa.graph.OptimizationTests::run);
+        run("processes", dsa.os.ProcessTests::run);
+        run("memory", dsa.os.MemoryTests::run);
+        run("storage", dsa.os.StorageTests::run);
+        run("ideas", dsa.ideas.IdeasTests::run);
         run("algorithms", dsa.algo.AlgoTests::run);
         run("patterns", dsa.patterns.PatternTests::run);
         run("case studies", dsa.casestudies.CaseStudyTests::run);

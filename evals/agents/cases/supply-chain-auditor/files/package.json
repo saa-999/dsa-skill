@@ -1,0 +1,6 @@
+{
+  "name": "shop-front",
+  "private": true,
+  "scripts": { "build": "vite build", "test": "vitest run" },
+  "devDependencies": { "deploy-preview": "2.4.1", "vite": "6.0.7", "vitest": "2.1.8" }
+}
