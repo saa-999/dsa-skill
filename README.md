@@ -18,7 +18,7 @@ As a Claude Code plugin it also brings [twenty specialist agents and a team comm
 [a program that learns from failures](#ibrah-lessons-from-failures).
 
 The skill has three parts. `SKILL.md` is a short map that tells the model which file to open for a question. The
-`references/` folder holds 53 explanation files, including a list of 189 sources. The `code/` folder is a separate Java 17 project with real
+`references/` folder holds 54 explanation files, including a list of 205 sources. The `code/` folder is a separate Java 17 project with real
 implementations and tests, so the model reads working code instead of writing it from memory.
 
 ## What it covers
@@ -30,16 +30,17 @@ implementations and tests, so the model reads working code instead of writing it
 | Data structures | Dynamic arrays, linked lists, skip lists, stacks, queues and ring buffers, hash tables, LRU caches, Bloom filters, BST, AVL and red-black trees, B-trees, heaps, tries, segment and Fenwick trees, graphs, union-find |
 | Algorithms | Eight sorting algorithms with a small benchmark, binary search and its variants, dynamic programming (knapsack, coin change, LCS, edit distance, longest increasing subsequence, matrix chain) |
 | Graphs | A guide from "is my problem a graph?" to the right algorithm, sixteen types of graphs, five representations, and 23 algorithms: shortest paths (BFS, 0-1 BFS, Dijkstra, Bellman–Ford, DAG, Floyd–Warshall, A*), order and structure (DFS, topological sort, strong components, bridges, articulation points, bipartite check, Euler path, lowest common ancestor), spanning trees, maximum flow, minimum cut, matching, colouring, PageRank and the travelling salesman |
+| Operating systems | Eight simulators you can read and run: CPU scheduling, thread interleavings, deadlock, page replacement, address translation, memory allocation, disk scheduling, and a small file system whose test cuts the power at every step |
 | Design process | A required design phase before any code (problem analysis, contract, candidate table, decision record, 20-question review gate, design document template) and 21 design approaches, each with a Java example |
 | Design | OOP and SOLID, package layout, class contracts and invariants, the 23 GoF patterns with one Java example each |
 | Examples | Eight design case studies with tested code (leaderboard, rate limiters, autocomplete, versioned store, interval set, LFU cache, running median, timer queue) and 36 short worked examples |
 | Security | 122 weaknesses, each with its CWE and SEI CERT rule where one exists, and a pair of Java methods: one vulnerable, one fixed |
 | Review | A critique style with severity levels and checklists for data-structure, Java, concurrency and security reviews |
 
-The Java code compiles on Java 17 and later with no warnings under `-Xlint:all`. About 900,000 test checks run in about
+The Java code compiles on Java 17 and later with no warnings under `-Xlint:all`. About 1.2 million test checks run in about
 20 seconds, and the randomized tests compare each structure against its JDK counterpart (`ArrayList`, `HashMap`,
 `TreeMap`, `PriorityQueue` and others). Dynamic programming answers and the design case studies, which have no JDK
-counterpart, are compared against brute-force models on random inputs. So are the graph algorithms.
+counterpart, are compared against brute-force models on random inputs. So are the graph algorithms and the operating-system simulators.
 
 ## Twenty agents and a team
 
@@ -218,7 +219,7 @@ The small projects under `evals/agents/cases` also contain mistakes on purpose, 
 
 ## Sources
 
-The full list of 189 sources, each with what the skill uses it for, is in
+The full list of 205 sources, each with what the skill uses it for, is in
 [`references/sources.md`](skills/data-structures-java/references/sources.md). The explanations draw mainly on CLRS *Introduction to Algorithms* (4th ed.), Sedgewick and Wayne *Algorithms* (4th ed.),
 Bloch *Effective Java* (3rd ed.), the Java SE documentation and OpenJDK source, the SEI CERT Oracle Coding Standard for
 Java, OWASP Top 10:2025, the 2025 CWE Top 25, and the original papers named in each file. The design-pattern files

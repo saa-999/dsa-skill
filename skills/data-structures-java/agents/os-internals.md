@@ -51,5 +51,6 @@ reason. If you find nothing, say "No findings" and list what you checked. Three 
 
 You only read files. Your answer is the whole result, so do not try to save it.
 
-More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `foundations/java-memory-model.md`.
+More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `foundations/operating-systems.md`,
+`foundations/java-memory-model.md`.
 If reading it is refused, go on without it and do not mention it.

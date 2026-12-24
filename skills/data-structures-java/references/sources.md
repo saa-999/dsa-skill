@@ -1,6 +1,6 @@
 # Sources
 
-The skill draws on the 189 sources below, grouped by topic and numbered. Each entry says what the skill
+The skill draws on the 205 sources below, grouped by topic and numbered. Each entry says what the skill
 uses it for. Reference files cite them by author and year; this list gives the full details.
 
 **How to use sources in answers**
@@ -13,7 +13,7 @@ uses it for. Reference files cite them by author and year; this list gives the f
 4. For Java behaviour, the API docs and OpenJDK source for the user's Java version win over any book.
 
 The bibliographic details (authors, title, venue, volume, year) were written from the standard published
-editions. Only 93–105 were checked by machine against bibliographic databases (Crossref and OpenAIRE), so confirm any other
+editions. Only 93–105 and 192–203 were checked by machine against bibliographic databases (Crossref and OpenAIRE), so confirm any other
 citation before relying on it in formal work.
 
 ## Algorithms and data structures: books
@@ -234,3 +234,22 @@ citation before relying on it in formal work.
 187. VisuAlgo (visualgo.net), Halim et al. — *animations to accompany explanations*
 188. Galles. *Data Structure Visualizations*, University of San Francisco (cs.usfca.edu/~galles/visualization). — *step-by-step animations*
 189. OpenDSA (opendsa.org). — *interactive DS&A textbook*
+
+## Operating systems
+
+190. Silberschatz, Galvin & Gagne. *Operating System Concepts*, 10th ed. Wiley, 2018. — *worked examples in the `dsa.os` tests*
+191. Arpaci-Dusseau & Arpaci-Dusseau. *Operating Systems: Three Easy Pieces* (ostep.org). — *scheduling, paging, journaling*
+192. Corbató, Merwin-Daggett & Daley. "An experimental time-sharing system." AFIPS Spring Joint Computer Conference, 1962. — *multilevel feedback*
+193. Coffman, Elphick & Shoshani. "System deadlocks." *ACM Computing Surveys* 3(2), 1971. — *the four conditions*
+194. Belady. "A study of replacement algorithms for a virtual-storage computer." *IBM Systems Journal* 5(2), 1966. — *optimal replacement*
+195. Belady, Nelson & Shedler. "An anomaly in space-time characteristics of certain programs running in a paging machine." *CACM* 12(6), 1969. — *more memory, more faults*
+196. Denning. "The working set model for program behavior." *CACM* 11(5), 1968. — *thrashing*
+197. Knowlton. "A fast storage allocator." *CACM* 8(10), 1965. — *buddy allocator*
+198. Peterson. "Myths about the mutual exclusion problem." *Information Processing Letters* 12(3), 1981. — *mutual exclusion for two threads*
+199. Lamport. "How to make a multiprocessor computer that correctly executes multiprocess programs." *IEEE Transactions on Computers* C-28(9), 1979. — *sequential consistency*
+200. Hoare. "Monitors: an operating system structuring concept." *CACM* 17(10), 1974. — *condition variables*
+201. Ritchie & Thompson. "The UNIX time-sharing system." *CACM* 17(7), 1974. — *inodes, directories*
+202. McKusick, Joy, Leffler & Fabry. "A fast file system for UNIX." *ACM Transactions on Computer Systems* 2(3), 1984. — *layout on disk*
+203. Pillai et al. "All file systems are not created equal: on the complexity of crafting crash-consistent applications." OSDI 2014. — *saving files safely*
+204. Dijkstra. "Cooperating sequential processes." EWD123, 1965. — *semaphores, the banker's algorithm*
+205. Linux man-pages: fsync(2), rename(2), write(2), signal-safety(7) (man7.org). — *what the system promises*
