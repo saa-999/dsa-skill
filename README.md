@@ -220,7 +220,7 @@ steps to run it yourself.
 The project needs only a JDK. From `skills/data-structures-java/code`:
 
 ```bash
-javac -d out --release 17 $(find src -name "*.java")
+javac -encoding UTF-8 -d out --release 17 $(find src -name "*.java")
 java -cp out dsa.tests.AllTests
 java -cp out dsa.algo.SortBenchmark
 ```

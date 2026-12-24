@@ -28,7 +28,7 @@ jobs:
       - name: Test before releasing
         working-directory: skills/data-structures-java/code
         run: |
-          javac -Xlint:all -Werror -d out --release 17 $(find src -name "*.java")
+          javac -encoding UTF-8 -Xlint:all -Werror -d out --release 17 $(find src -name "*.java")
           java -cp out dsa.tests.AllTests
           rm -rf out
       - uses: actions/setup-node@v4
