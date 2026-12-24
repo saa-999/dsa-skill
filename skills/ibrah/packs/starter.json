@@ -1,0 +1,417 @@
+{
+  "format": "ibrah-pack-1",
+  "name": "starter",
+  "about": "Well-known mistakes in many languages. Written by hand, not learned from your failures.",
+  "lessons": [
+    {
+      "id": "L-20261224-c0a862",
+      "title": "Money in floating point loses cents",
+      "problem": "Totals are off by a cent, or two equal amounts compare as different.",
+      "cause": "Binary floating point cannot store most decimal fractions, such as 0.1, exactly.",
+      "fix": "Store money as whole cents in an integer, or use a decimal type. Round in one place, with a rule the business chose.",
+      "detect": "A test that adds 0.10 ten times and expects exactly 1.00.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "design",
+        "test"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-df7f7e",
+      "title": "Query built by joining text",
+      "problem": "Input with a quote breaks the query, or reads and changes data it should not.",
+      "cause": "User input became part of the SQL text, so the database reads it as commands.",
+      "fix": "Pass every value as a bound parameter. Names of tables and columns cannot be bound: pick them from a fixed list.",
+      "detect": "Search for SQL strings joined with +, format or template strings.",
+      "severity": "medium",
+      "tags": [
+        "injection",
+        "security"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-582cee",
+      "title": "Secret committed to git",
+      "problem": "A key or password is in the repository history, even after the line was deleted.",
+      "cause": "Deleting a line does not remove it from old commits, and every clone has them.",
+      "fix": "Replace the secret at its provider first. Then move it to the environment or a secret store, and ignore the file in git.",
+      "detect": "A secret scan before each commit, and .env in .gitignore from the first day.",
+      "severity": "medium",
+      "tags": [
+        "crypto",
+        "supply",
+        "security"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-8a6212",
+      "title": "File name from the user leaves its folder",
+      "problem": "A request with ../ in the name reads or writes files outside the upload folder.",
+      "cause": "The name was joined to a folder without checking where the result points.",
+      "fix": "Resolve the full path and check that it is still inside the folder, or store files under names you make yourself.",
+      "detect": "A test that asks for ../../secret and for an absolute path.",
+      "severity": "medium",
+      "tags": [
+        "injection",
+        "security"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-786840",
+      "title": "Check first, act later is a race",
+      "problem": "Two requests both pass the check, and a seat is sold twice or a balance goes below zero.",
+      "cause": "Between the check and the change another thread or process ran.",
+      "fix": "Make check and change one step: a lock, an atomic operation, a unique constraint, or an update with the condition in it.",
+      "detect": "Look for an if on shared state followed by a write. Test with many threads that start together.",
+      "severity": "medium",
+      "tags": [
+        "concurrency",
+        "debugger"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-0f9f57",
+      "title": "Two locks taken in different orders",
+      "problem": "The program sometimes stops for ever with no error and no CPU use.",
+      "cause": "One thread holds lock A and waits for B while another holds B and waits for A.",
+      "fix": "Take locks in one fixed order everywhere, or hold only one at a time.",
+      "detect": "Write the lock order down. When it hangs, take a thread dump: it shows who waits for whom.",
+      "severity": "low",
+      "tags": [
+        "concurrency",
+        "os",
+        "debugger"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-c1fc9e",
+      "title": "Network call without a timeout",
+      "problem": "One slow service makes every request hang until the whole program stops answering.",
+      "cause": "Many clients wait for ever by default, and each waiting call keeps a thread or connection.",
+      "fix": "Set a connect and a total timeout on every call, and decide what happens when it runs out.",
+      "detect": "Search for clients created without a timeout. Test against a server that accepts and never answers.",
+      "severity": "medium",
+      "tags": [
+        "concurrency",
+        "performance",
+        "design"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-8e15d6",
+      "title": "Retry repeats a payment or an order",
+      "problem": "After a network error the same action happens twice.",
+      "cause": "A lost answer looks the same as a lost request, and the retry sent an action that is not safe to repeat.",
+      "fix": "Send one id per action and let the receiver ignore an id it has seen. Retry only what is safe to repeat.",
+      "detect": "Test that sends the same request twice and expects one result.",
+      "severity": "medium",
+      "tags": [
+        "design",
+        "debugger"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-57db51",
+      "title": "One query per row",
+      "problem": "A page is fast with ten rows and very slow with thousands.",
+      "cause": "Code loads a list and then asks the database once more for each item: N+1 queries.",
+      "fix": "Load what belongs to the list in one join, or in one query with all the ids.",
+      "detect": "Count the queries of one request in a test, with 1 and with 10 rows: the number must be the same.",
+      "severity": "low",
+      "tags": [
+        "performance",
+        "structure"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-22ceb3",
+      "title": "Cache that only grows",
+      "problem": "Memory use rises for days until the program is killed.",
+      "cause": "Entries are added to a map and nothing ever removes them.",
+      "fix": "Give every cache a largest size and a rule for what leaves, such as least recently used, and often an age limit.",
+      "detect": "For each long-lived map or list ask: what removes an entry?",
+      "severity": "low",
+      "tags": [
+        "memory",
+        "performance",
+        "structure"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-4ad0c2",
+      "title": "Changing a collection while walking over it",
+      "problem": "An error about modification during iteration, or some items are skipped.",
+      "cause": "Removing an item moves the others while the loop keeps its old position.",
+      "fix": "Build a new collection, use the language's remove-if operation, or walk from the end by index.",
+      "detect": "A test in which two neighbouring items must be removed.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "debugger"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-2ebae0",
+      "title": "Key changed after it went into a hash map",
+      "problem": "The map contains the entry, but looking it up finds nothing.",
+      "cause": "The hash was computed from the old value, so the lookup goes to another bucket.",
+      "fix": "Use only values that never change as keys. To change one, remove it, change it, and add it again.",
+      "detect": "Check that the fields used by hash and equality cannot be changed.",
+      "severity": "low",
+      "tags": [
+        "structure",
+        "implementer"
+      ],
+      "languages": [
+        "java",
+        "kotlin",
+        "csharp",
+        "python"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-f8bf43",
+      "title": "Empty catch hides the real error",
+      "problem": "Something fails far away from its cause, with no message.",
+      "cause": "An earlier error was caught and dropped, so the program went on with wrong state.",
+      "fix": "Catch only what you can handle. Otherwise let it go up, or wrap it and keep the original as the cause.",
+      "detect": "A lint rule against empty catch blocks and against catching everything.",
+      "severity": "low",
+      "tags": [
+        "debugger",
+        "clean",
+        "refactorer"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-af71e6",
+      "title": "Local time where a moment was meant",
+      "problem": "Reports are an hour off, or a job runs twice or never when the clocks change.",
+      "cause": "A local time without its zone does not say which moment it is.",
+      "fix": "Store moments in UTC and convert when showing them. For future local events store the local time and the zone's name.",
+      "detect": "Tests that run in two time zones and across a clock change.",
+      "severity": "low",
+      "tags": [
+        "design",
+        "test"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-0a1051",
+      "title": "Test that depends on time, order or luck",
+      "problem": "The same test passes and fails without a change in the code.",
+      "cause": "It uses the real clock, a random value, a sleep, or something another test left behind.",
+      "fix": "Pass in the clock and the seed, wait for a condition and not for a time, and give each test its own data.",
+      "detect": "Run the tests in random order and many times.",
+      "severity": "low",
+      "tags": [
+        "test",
+        "debugger"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-be1c37",
+      "title": "File half written after a crash",
+      "problem": "A settings or data file is empty or cut off after the program stopped.",
+      "cause": "The file was opened for writing in place, which empties it before the new content is safe.",
+      "fix": "Write a temporary file in the same folder, flush it to disk, then rename it over the old one.",
+      "detect": "Stop the program in the middle of a save in a test, and read the file again.",
+      "severity": "low",
+      "tags": [
+        "os",
+        "implementer"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-27e5f7",
+      "title": "Text file breaks between Windows and other systems",
+      "problem": "Letters turn into question marks, or a script fails with \\r in the message.",
+      "cause": "The encoding or the line ending was left to the default of each machine.",
+      "fix": "Name UTF-8 whenever text is read or written, and set the line endings of scripts in .gitattributes.",
+      "detect": "A test with Arabic text and an emoji, and a check run on Linux.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "os",
+        "supply"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-1feb6d",
+      "title": "Install changes versions by itself",
+      "problem": "The build works on one machine and breaks on another or in CI with the same code.",
+      "cause": "The versions were not fixed, so each install takes the newest that fits.",
+      "fix": "Commit the lock file and use the install command that follows it exactly, such as npm ci.",
+      "detect": "CI fails when the lock file does not match the list of dependencies.",
+      "severity": "low",
+      "tags": [
+        "supply",
+        "test"
+      ],
+      "languages": [],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-a23260",
+      "title": "Middle or difference overflows",
+      "problem": "A search or sort gives wrong results only for very large numbers.",
+      "cause": "low + high, or a - b in a comparison, is larger than the integer type and wraps around.",
+      "fix": "Use low + (high - low) / 2, and compare with the compare function of the language.",
+      "detect": "Tests with the largest and the smallest value of the type.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "test",
+        "algorithm"
+      ],
+      "languages": [
+        "java",
+        "kotlin",
+        "csharp",
+        "c",
+        "cpp",
+        "go"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-45d722",
+      "title": "== compares objects and not their values",
+      "problem": "Two equal strings or numbers are reported as different, but only sometimes.",
+      "cause": "For objects == asks if both are the same object. Small boxed numbers and literals are shared, so it seems to work.",
+      "fix": "Use equals, or Objects.equals when a value may be null.",
+      "detect": "A test with the boxed value 1000 and with a string made at run time.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "debugger"
+      ],
+      "languages": [
+        "java"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-1f61fd",
+      "title": "Default argument shared between calls",
+      "problem": "A list that should start empty still has items from the last call.",
+      "cause": "Python creates a default value once, when the function is defined.",
+      "fix": "Use None as the default and create the list inside the function.",
+      "detect": "A lint rule against mutable defaults, such as B006 in Ruff.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "debugger"
+      ],
+      "languages": [
+        "python"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-6f339a",
+      "title": "Package installed into another Python",
+      "problem": "A module is not found although pip said it was installed.",
+      "cause": "pip and python on the path belong to different installations or environments.",
+      "fix": "Create a virtual environment for the project and install with python -m pip.",
+      "detect": "Compare python -m pip --version with the Python that runs the program.",
+      "severity": "low",
+      "tags": [
+        "supply",
+        "debugger"
+      ],
+      "languages": [
+        "python"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-583aad",
+      "title": "Numbers sorted as text",
+      "problem": "The list [10, 9, 1] is sorted as 1, 10, 9.",
+      "cause": "The sort method of JavaScript compares elements as strings when it gets no compare function.",
+      "fix": "Pass a compare function: (a, b) => a - b.",
+      "detect": "A test with numbers that have different lengths.",
+      "severity": "low",
+      "tags": [
+        "implementer",
+        "algorithm"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-dc28e3",
+      "title": "Forgotten await",
+      "problem": "The code goes on before the work is done, or an error disappears.",
+      "cause": "An async function returns a promise at once, and nobody waited for it.",
+      "fix": "Await every promise, or collect them and await Promise.all. Handle errors where you wait.",
+      "detect": "The lint rule no-floating-promises of typescript-eslint.",
+      "severity": "low",
+      "tags": [
+        "concurrency",
+        "debugger"
+      ],
+      "languages": [
+        "javascript",
+        "typescript"
+      ],
+      "fingerprints": []
+    },
+    {
+      "id": "L-20261224-e8bbd2",
+      "title": "Unquoted variable in a shell script",
+      "problem": "A script fails, or deletes the wrong files, when a name has a space or is empty.",
+      "cause": "The shell splits an unquoted variable into words and expands * in it.",
+      "fix": "Write \"$name\" with quotes, and use ${name:?} where an empty value would be dangerous.",
+      "detect": "Run ShellCheck on every script.",
+      "severity": "medium",
+      "tags": [
+        "os",
+        "injection",
+        "debugger"
+      ],
+      "languages": [
+        "shell"
+      ],
+      "fingerprints": []
+    }
+  ]
+}

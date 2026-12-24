@@ -1,0 +1,8 @@
+{
+  "app": { "needs": ["auth", "reports"] },
+  "reports": { "needs": ["database", "charts"] },
+  "auth": { "needs": ["database"] },
+  "database": { "needs": ["config"] },
+  "charts": { "needs": [] },
+  "config": { "needs": [] }
+}

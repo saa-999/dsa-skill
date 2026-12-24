@@ -3,7 +3,7 @@
 //   node evals/agents/run.mjs [agent ...] [--without-agents] [--model haiku] [--jobs 5] [--out folder]
 //
 // This starts one paid session per agent. "--without-agents" gives the same tasks to plain Claude, for comparison.
-// The case "team" tries the team command instead of a single agent. Each answer and the full log are kept.
+// Some cases try a command, such as /team, instead of a single agent. Each answer and the full log are kept.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,6 +15,8 @@ import { findingsIn, grade, saidIn } from './grade.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PLUGIN = path.resolve(HERE, '../..');
 const CASES = path.join(HERE, 'cases');
+/** Cases that try a command of the plugin. All other cases are named after an agent. */
+const COMMANDS = ['attack-lab', 'big-o', 'graph-view', 'ibrah', 'premortem', 'team'];
 const TIMEOUT_MS = 360_000;
 const FORMAT = 'Write each problem as "[Critical|Major|Minor] file:line: what is wrong", then why, then the fix.';
 
@@ -72,7 +74,7 @@ async function runCase(name) {
     seconds: Math.round((Date.now() - start) / 1000),
     cost: answer.cost,
     serious: spec.report ? findingsIn(answer.text).filter(({ severity }) => severity !== 'minor').length : undefined,
-    checks: { ...grade(spec, answer.text), ...await spec.check?.({ ...tools, arm, started: answer.started }) },
+    checks: { ...grade(spec, answer.text), ...await spec.check?.({ ...tools, arm, started: answer.started, log: answer.log, text: answer.text }) },
   };
 }
 
@@ -83,7 +85,7 @@ function ask(task, { name, dir, env }) {
     'Bash(cd *)', 'Bash(mkdir *)', 'Bash(diff *)', 'Bash(cmp *)', 'Bash(git status *)', 'Bash(git diff *)',
     '--disallowedTools', 'PowerShell'];
   if (arm === 'agent') {
-    args.push('--plugin-dir', PLUGIN, ...(name === 'team' ? [] : ['--agent', `java-dsa-skill:${name}`]));
+    args.push('--plugin-dir', PLUGIN, ...(COMMANDS.includes(name) ? [] : ['--agent', `java-dsa-skill:${name}`]));
   }
   return new Promise((resolve, reject) => {
     const child = spawn(claudeProgram(), args, { cwd: dir, env, detached: process.platform !== 'win32' });
@@ -105,7 +107,7 @@ function ask(task, { name, dir, env }) {
         .filter((block) => block.type === 'tool_use' && block.name === 'Agent').map((block) => block.input.subagent_type ?? '');
       resolve({ text: saidIn(entries), cost: result.total_cost_usd, log: stdout, started });
     });
-    child.stdin.end(name === 'team' && arm === 'agent' ? `/java-dsa-skill:team ${task}` : task);
+    child.stdin.end(COMMANDS.includes(name) && arm === 'agent' ? `/java-dsa-skill:${name} ${task}` : task);
   });
 }
 

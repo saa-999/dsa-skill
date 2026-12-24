@@ -45,7 +45,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - name: Run tests
         shell: bash
-        run: node --test skills/ibrah/tests/*.test.mjs evals/agents/tests/*.test.mjs
+        run: node --test skills/*/tests/*.test.mjs evals/agents/tests/*.test.mjs
 
   plugin-manifest:
     runs-on: ubuntu-latest

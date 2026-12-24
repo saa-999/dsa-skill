@@ -14,8 +14,9 @@ The examples are in Java because it shows contracts and types clearly. The skill
 and [`languages.md`](skills/data-structures-java/references/foundations/languages.md) lists what changes when a design
 moves to Python, C++, JavaScript, C#, Go or Rust.
 
-As a Claude Code plugin it also brings [twenty specialist agents and a team command](#twenty-agents-and-a-team), and
-[a program that learns from failures](#ibrah-lessons-from-failures).
+As a Claude Code plugin it also brings [twenty specialist agents and a team command](#twenty-agents-and-a-team),
+[a program that learns from failures](#ibrah-lessons-from-failures), and [four tools](#four-tools) for planning, attacking, measuring
+and seeing your code.
 
 The skill has three parts. `SKILL.md` is a short map that tells the model which file to open for a question. The
 `references/` folder holds 57 explanation files, including a list of 225 sources. The `code/` folder is a separate Java 17 project with real
@@ -94,7 +95,10 @@ session and agent starts with the lessons that matter most for the project.
 - Project lessons are plain JSON files in `.ibrah/lessons/`, so a team can review them and share them in git.
 - A lesson that comes from git, or that has no real failure behind it, is not used until you approve it.
 - Passwords, keys and e-mail addresses are removed before anything is saved, and `ibrah` itself never uses the network.
-- `stats` shows which lessons hold and which mistakes keep coming back and need an automatic check.
+- `stats` shows which lessons hold and which mistakes keep coming back and need an automatic check. `dashboard` shows the same
+  and more as one offline HTML page, in English or Arabic.
+- `export` and `import` carry lessons to other projects and people. A pack of 25 well-known mistakes comes with it: `import starter`
+  takes the ones that fit your project's languages. Imported lessons wait for your approval too.
 
 It needs Node.js 20 or newer and has no other dependency. The hooks run only when this is installed as a Claude Code
 plugin. On a computer without Node.js the plugin still works, but Claude Code reports a hook error in every session; there,
@@ -121,6 +125,18 @@ In session 2, Claude said:
 The trial shows that lessons are saved, kept, shown and used. It does not measure whether they save time. The
 [full record](docs/ibrah-trial.md) has the lessons, the hook messages, the problems that earlier rounds uncovered, and the
 steps to run it yourself.
+
+## Four tools
+
+| Command | What it does |
+|---|---|
+| `/java-dsa-skill:premortem` | Imagines that your plan has failed and works out why, before you build it. It reads the project's own ibrah lessons first |
+| `/java-dsa-skill:attack-lab` | Proves whether a suspected weakness in your own code is real, with a harmless local test that fails before the fix and passes after it. It also has a practice mode |
+| `/java-dsa-skill:big-o` | Runs your code with growing sizes, in any language, and checks a claimed Big O. It says so when the data cannot decide |
+| `/java-dsa-skill:graph-view` | Draws your graph as one offline HTML page and walks through BFS, DFS, Dijkstra or a topological order, in English or Arabic |
+
+You can also just ask: "what could go wrong with this plan?" or "is this really O(n log n)?". `big-o` and `graph-view` need Node.js 20 or
+newer and nothing else. The [trial record](docs/tools-trial.md) says how each one was tried and what that does not show.
 
 ## On Agensi
 
@@ -191,6 +207,7 @@ Once installed, Claude loads the skill when a question matches it. Some examples
 - "Which GoF pattern fits this code, and is it over-engineered?"
 - "Design a leaderboard with rank queries. Show me the alternatives before any code."
 - "Give me three ways to design an LFU cache and compare them."
+- "Draw the build order of these modules and tell me if there is a cycle."
 - "/java-dsa-skill:team review this service before we open it to the public. Report only."
 
 ## Running the Java code
@@ -206,10 +223,10 @@ java -cp out dsa.algo.SortBenchmark
 PowerShell users should see `code/README.md` for the equivalent commands. The folder is also a plain Maven project, so
 IntelliJ IDEA, Eclipse and VS Code open it directly.
 
-The tests for `ibrah` and the agents need only Node.js. From the repository root:
+The tests for `ibrah`, the tools and the agents need only Node.js. From the repository root:
 
 ```bash
-node --test skills/ibrah/tests/*.test.mjs evals/agents/tests/*.test.mjs
+node --test skills/*/tests/*.test.mjs evals/agents/tests/*.test.mjs
 ```
 
 ## About the vulnerable examples

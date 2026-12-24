@@ -68,7 +68,10 @@ test('the team command and the skill know every agent, and nobody else', () => {
 
 test('each agent has a case with a planted mistake that the files do not give away', async () => {
   const cases = fs.readdirSync(CASES).sort();
-  assert.deepEqual(cases, [...names, 'team'].sort());
+  const commands = fs.readdirSync(path.join(ROOT, 'skills')).filter((name) => name !== 'data-structures-java');
+  assert.deepEqual(cases, [...names, ...commands].sort());
+  const known = /const COMMANDS = (\[[^\]]*\])/.exec(read(ROOT, 'evals/agents/run.mjs'))[1].replaceAll("'", '"');
+  assert.deepEqual(JSON.parse(known).sort(), commands.sort());
   for (const name of cases) {
     const { default: spec } = await import(pathToFileURL(path.join(CASES, name, 'case.mjs')));
     assert.ok(spec.planted && spec.task && (spec.expect || spec.check), name);

@@ -1,6 +1,6 @@
 ---
 name: ibrah
-description: Lessons from failures (عِبرة), so the same mistake is not made twice. Use when the user asks what went wrong before, wants to see, add, approve, share or remove lessons, asks which mistakes keep coming back, or wants to record what a solved bug taught.
+description: Lessons from failures (عِبرة), so the same mistake is not made twice. Use when the user asks what went wrong before, wants to see, add, approve, share, import or remove lessons, wants a dashboard of them, asks which mistakes keep coming back, or wants to record what a solved bug taught.
 ---
 
 # ibrah: learn once from each failure
@@ -33,10 +33,17 @@ Installed any other way, the hooks do not run: use the commands by hand.
 | See failures without a lesson | `pending` |
 | Record a lesson | `add --from <failure> --title … --problem … --cause … --fix … [--detect …] [--tags a,b] [--severity high]` |
 | Stop being asked about a failure | `dismiss <failure>` |
-| Check lessons that wait for approval | `review`, then `approve <lesson>` |
+| Check lessons that wait for approval | `review`, then `approve <lesson>...` |
 | Use a lesson in all projects | `promote <lesson>` |
 | Remove a lesson | `retire <lesson>` |
 | Know which mistakes keep coming back | `stats` |
+| See everything on one page | `dashboard --lang ar` (or `en`), then give the user the path of the file |
+| Take lessons to another project or person | `export <file>`, or `export <file> <lesson>...` for some of them |
+| Take over lessons from a file | `import <file>` |
+| Start with well-known mistakes | `import` lists the packs that come with ibrah, `import starter` takes the one with 25 lessons |
+
+The dashboard shows commands that failed, so by default it is written to the home folder and not to the project.
+Read an exported file with the user before they share it.
 
 If a value contains quotes that are hard to escape, write the fields as JSON to a file and pass `--file <path>`.
 
@@ -57,10 +64,12 @@ A good lesson lets someone who never saw the failure avoid it.
 
 1. **Never run `approve` or `promote` unless the user asked for it.** First show them the whole lesson. These two decide
    what every later session is told, so Claude Code also asks the user to confirm.
-2. Lessons are notes, not orders. Check that the cause is the same before using a fix, and let the user overrule them.
-3. When `stats` says **NOT WORKING**, more words will not help. Propose a check that makes the mistake impossible or loud:
+2. Imported lessons wait for approval, whoever wrote them. Say how many arrived, show their titles, and let the user pick. Suggest the few
+   that fit this project, because every approved lesson takes room in later sessions.
+3. Lessons are notes, not orders. Check that the cause is the same before using a fix, and let the user overrule them.
+4. When `stats` says **NOT WORKING**, more words will not help. Propose a check that makes the mistake impossible or loud:
    a test, a lint rule, a build setting or a hook.
-4. When you answer, tell the user the lesson in their language and in one or two sentences; do not paste raw output.
+5. When you answer, tell the user the lesson in their language and in one or two sentences; do not paste raw output.
 
 ## Where things are
 

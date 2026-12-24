@@ -1,9 +1,12 @@
 // The commands a person, or Claude on their behalf, can run.
 import fs from 'node:fs';
+import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { lessonsToReview, REPEATS_BEFORE_CHECK, repeatsOf, sessionsShown, uncoveredFailures } from './insight.mjs';
+import { dashboardPage } from './dashboard.mjs';
+import { lessonsToReview, REPEATS_BEFORE_CHECK, repeatsOf, sessionsShown, uncoveredFailures, usableLessons } from './insight.mjs';
 import { makeLesson } from './lesson.mjs';
-import { openProject } from './project.mjs';
+import { builtInPacks, readPack, toPack } from './pack.mjs';
+import { detectLanguages, openProject } from './project.mjs';
 import { appendEvent, readEvents, readLessons, readOwnErrors, saveLesson } from './store.mjs';
 
 export const HELP = `ibrah: lessons from failures, so the same mistake is not made twice.
@@ -15,10 +18,14 @@ export const HELP = `ibrah: lessons from failures, so the same mistake is not ma
       [--file <json>]   record a lesson; without --from it waits for your approval
   dismiss <failure>     stop asking about this kind of failure
   review                lessons waiting for your approval
-  approve <lesson>      trust a lesson in this project
+  approve <lesson>...   trust lessons in this project
   promote <lesson>      use a lesson in all your projects
   retire <lesson>       stop showing a lesson; the file stays
   stats                 which lessons work and which mistakes keep coming back
+  dashboard [--lang ar] the same and more as one offline HTML page [--out <file>]
+  export <file> [<lesson>...]   write lessons in use to a file that others can import
+  import <file or pack> [--all]   take over lessons; each one waits for your approval. Without a name: the packs that come
+                        with ibrah. Lessons for languages this project does not use are left out, except with --all
 
   --project <folder>    the project to work on (default: the current folder)`;
 
@@ -26,9 +33,10 @@ const OPTIONS = {
   project: { type: 'string' }, all: { type: 'boolean' }, from: { type: 'string', multiple: true },
   file: { type: 'string' }, title: { type: 'string' }, problem: { type: 'string' }, cause: { type: 'string' },
   fix: { type: 'string' }, detect: { type: 'string' }, tags: { type: 'string' }, languages: { type: 'string' },
-  severity: { type: 'string' },
+  severity: { type: 'string' }, lang: { type: 'string' }, out: { type: 'string' }, force: { type: 'boolean' },
 };
-const COMMANDS = { list, show, pending, add, dismiss, review, approve, promote, retire, stats };
+const COMMANDS = { list, show, pending, add, dismiss, review, approve, promote, retire, stats,
+  dashboard, export: exportLessons, import: importLessons };
 
 /** Returns the text to print. Throws an Error with a message for the user when the request cannot be done. */
 export function runCommand(argv) {
@@ -40,9 +48,9 @@ export function runCommand(argv) {
   if (!Object.hasOwn(COMMANDS, name)) {
     throw new Error(`unknown command "${name}"\n\n${HELP}`);
   }
-  const { values, positionals: [target] } = parseArgs({ args: rest, options: OPTIONS, allowPositionals: true });
+  const { values, positionals } = parseArgs({ args: rest, options: OPTIONS, allowPositionals: true });
   const project = openProject(values.project ?? process.cwd());
-  return COMMANDS[name]({ project, values, target, events: readEvents(project), ...readLessons(project) });
+  return COMMANDS[name]({ project, values, target: positionals[0], targets: positionals, events: readEvents(project), ...readLessons(project) });
 }
 
 function list({ lessons, values, events, invalid }) {
@@ -108,10 +116,13 @@ function review({ lessons, events }) {
     : waiting.map((lesson) => show({ lessons, target: lesson.id, events })).join('\n\n');
 }
 
-function approve({ project, lessons, target }) {
-  const lesson = find(lessons, target);
-  saveLesson(project, { ...lesson, status: 'active' }, lesson.scope);
-  return `Approved ${lesson.id}: ${lesson.title}`;
+function approve({ project, lessons, targets }) {
+  // All are looked up first, so that a mistyped id approves nothing.
+  const chosen = (targets.length > 0 ? targets : [undefined]).map((id) => find(lessons, id));
+  return chosen.map((lesson) => {
+    saveLesson(project, { ...lesson, status: 'active' }, lesson.scope);
+    return `Approved ${lesson.id}: ${lesson.title}`;
+  }).join('\n');
 }
 
 function promote({ project, lessons, target }) {
@@ -152,6 +163,55 @@ function stats({ project, lessons, events, invalid }) {
     lines.push(`ibrah itself failed ${ownErrors.length} time(s). Last: ${ownErrors.at(-1).error.split('\n')[0]}`);
   }
   return lines.join('\n');
+}
+
+function dashboard({ project, lessons, events, values }) {
+  const page = dashboardPage({ name: path.basename(project.root), lessons, events, now: new Date(), lang: values.lang ?? 'en' });
+  // By default next to the raw failures in the home folder: the page shows commands, which do not belong in a repository.
+  const file = values.out ? path.resolve(values.out) : path.join(project.stateDir, 'dashboard.html');
+  writeNew(file, page, values.force || !values.out);
+  return `Open this file in a browser:\n${file}`;
+}
+
+function exportLessons({ lessons, targets: [file, ...ids], values }) {
+  if (!file) {
+    throw new Error('which file? For example: export team-lessons.json');
+  }
+  const chosen = ids.length > 0 ? ids.map((id) => find(lessons, id)) : usableLessons(lessons);
+  if (chosen.length === 0) {
+    throw new Error('there are no lessons in use to export');
+  }
+  const target = path.resolve(file);
+  writeNew(target, `${JSON.stringify(toPack(path.basename(file, '.json'), chosen), null, 2)}\n`, values.force);
+  return `Wrote ${chosen.length} lesson(s). Read the file before you share it: secrets are removed by pattern only.\n${target}`;
+}
+
+function importLessons({ project, lessons, target, values }) {
+  if (!target) {
+    return ['Packs that come with ibrah:', ...builtInPacks().map(({ name, about, lessons: all }) => `${name}  ${all.length} lessons. ${about}`)].join('\n');
+  }
+  const pack = readPack(target);
+  const known = new Set(lessons.flatMap((lesson) => [lesson.id, lesson.title.toLowerCase()]));
+  const fresh = pack.lessons.filter((lesson) => !known.has(lesson.id) && !known.has(lesson.title.toLowerCase()));
+  const used = detectLanguages(project.root);
+  const fitting = fresh.filter(({ languages }) => values.all || languages.length === 0 || languages.some((name) => used.has(name)));
+  fitting.forEach((lesson) => saveLesson(project, lesson, 'project'));
+  return [
+    `Imported ${fitting.length} lesson(s) from "${pack.name}". None is used until the user approves it: see "review".`,
+    ...fitting.map(({ id, title }) => `${id}  ${title}`),
+    ...(fresh.length < pack.lessons.length ? [`Left out ${pack.lessons.length - fresh.length} that you already have.`] : []),
+    ...(fitting.length < fresh.length ? [`Left out ${fresh.length - fitting.length} for languages this project does not use (--all takes them too).`] : []),
+    ...pack.problems.map((problem) => `Skipped ${problem}`),
+  ].join('\n');
+}
+
+function writeNew(file, text, replace) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  try {
+    fs.writeFileSync(file, text, { flag: replace ? 'w' : 'wx' });
+  } catch (error) {
+    throw error.code === 'EEXIST' ? new Error(`${file} exists. Choose another name, or add --force`) : error;
+  }
 }
 
 function find(lessons, id) {

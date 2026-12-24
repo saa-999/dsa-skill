@@ -164,6 +164,10 @@ else, open `agents/<name>.md` and follow it as your own brief, or give it to a g
 
 Use one specialist for a narrow question and the team for a wide one. For a quick question, answer it yourself.
 
+The plugin has four more commands: `/java-dsa-skill:premortem` finds out why a plan would fail, `/java-dsa-skill:attack-lab` proves a
+suspected weakness with a local test, `/java-dsa-skill:big-o` measures how the cost of real code grows, and
+`/java-dsa-skill:graph-view` draws a graph and walks through an algorithm on one offline page.
+
 ## Sources this skill is built on
 
 Full list with what each is used for: `references/sources.md` (225 books, papers, specifications and courses). The main ones:
