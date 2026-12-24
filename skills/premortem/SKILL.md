@@ -1,6 +1,6 @@
 ---
 name: premortem
-description: Imagines that a plan has already failed and works out why, before any code is written. Use when the user is about to build, launch, migrate or change something important, asks what could go wrong, or asks for a pre-mortem.
+description: "Use whenever the user asks what could go wrong with a plan (وش ممكن يخرب), asks for a pre-mortem, or is about to build, launch, migrate or change something important. Imagines that the plan has already failed, works out why from the plan, the code and this project's past failures, and says what to change first."
 ---
 
 # premortem: it failed. Why?

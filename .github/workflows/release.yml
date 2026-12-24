@@ -1,17 +1,17 @@
 name: release
 
 # Builds the skill zip and publishes a GitHub release with it attached.
-# Run it from the Actions tab ("release" > "Run workflow", enter a version such as v1.0.0),
-# or push a tag such as v1.0.1.
+# Run it from the Actions tab ("release" > "Run workflow", enter a version such as v2.0.0),
+# or push a tag such as v2.0.1.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Release tag to create, for example v1.0.0"
+        description: "Release tag to create, for example v2.0.0"
         required: true
-        default: "v1.0.0"
+        default: "v2.0.0"
 
 permissions:
   contents: write
@@ -31,6 +31,15 @@ jobs:
           javac -Xlint:all -Werror -d out --release 17 $(find src -name "*.java")
           java -cp out dsa.tests.AllTests
           rm -rf out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the tools and the agents, and compare the versions
+        env:
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          node --test skills/*/tests/*.test.mjs evals/agents/tests/*.test.mjs
+          test "$VERSION" = "v$(node -p "require('./.claude-plugin/plugin.json').version")"
       - name: Build the skill zip
         working-directory: skills
         run: zip -qr ../data-structures-java.zip data-structures-java
@@ -42,4 +51,4 @@ jobs:
           gh release create "$VERSION" data-structures-java.zip \
             --target "$GITHUB_SHA" \
             --title "$VERSION" \
-            --notes "Download data-structures-java.zip to upload the skill in the Claude app. See the README for npx and Claude Code plugin installs."
+            --notes "Download data-structures-java.zip to upload the skill in the Claude app. See the README for npx and Claude Code plugin installs, and CHANGELOG.md for what is new."

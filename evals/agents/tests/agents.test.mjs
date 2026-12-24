@@ -27,6 +27,11 @@ test('there are twenty agents, and the plugin lists each one', () => {
   listed.forEach((file) => assert.ok(fs.existsSync(path.join(ROOT, file)), file));
 });
 
+test('the changelog starts with the version of the plugin', () => {
+  const { version } = JSON.parse(read(ROOT, '.claude-plugin/plugin.json'));
+  assert.equal(/^## (\S+)/m.exec(read(ROOT, 'CHANGELOG.md'))[1], version);
+});
+
 test('each agent has a name, a short description and only the tools its job needs', () => {
   for (const { name, fields, body } of agents) {
     assert.deepEqual(Object.keys(fields), ['name', 'description', 'tools', 'color'], name);

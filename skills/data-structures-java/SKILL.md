@@ -1,6 +1,6 @@
 ---
 name: data-structures-java
-description: Saud's data structures and clean-code skill for any programming language, with Java as the reference language for its examples. Use when explaining, choosing, designing, writing or reviewing data structures, algorithms, Big O and their math, class and project design, design approaches and design documents, the 23 GoF design patterns, worked examples and design case studies, secure coding (122 known weaknesses with vulnerable and fixed code), or when critiquing code.
+description: "Use before answering any question about data structures, algorithms or Big O, and before designing, writing or reviewing code in any language, even when the answer seems obvious. Examples: which structure fits (TreeMap or HashMap), design a leaderboard, a cache or a class, prove a cost, pick a design pattern, review code for quality or security. Gives the required design steps, costed alternatives, tested code, the 23 GoF patterns, 122 known weaknesses with fixes, and sources. Java is the reference language of its examples."
 ---
 
 # Data Structures — map of the skill
@@ -38,8 +38,8 @@ All paths below are relative to this skill's folder.
    "CERT OBJ05-J"). The full list of 225 sources is `references/sources.md`. Never invent page numbers or quotes.
 7. **Critique your own code before you hand it over**, using `references/critique/critique-style.md`.
    When asked to review someone's code, use the same file and `references/critique/review-checklists.md`.
-8. **Explaining to Saud:** answer in the language he writes in. When he writes Arabic, explain in plain, clear
-   Arabic with the full reasoning behind each idea (he needs the "why" to accept and learn a concept),
+8. **Explaining to the user:** answer in the language they write in, in plain, clear words, with the full reasoning behind
+   each idea: the "why" is what makes a concept stay. In Arabic too, write simply,
    avoid jargon-heavy wording, and keep code identifiers and code comments in English.
    For diagrams use real drawing tools, never ASCII art. For written exam answers in English, keep sentences short and simple.
 

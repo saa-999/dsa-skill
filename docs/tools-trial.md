@@ -31,6 +31,24 @@
 the scanner reports it left no test behind, which nobody had asked it for. On tasks this small the commands add a fixed method and something that
 stays (a test, a measurement, a page), not a better answer.
 
+## Do they start without being named?
+
+Eight ordinary requests, in English and Arabic, that never name a command, such as "What could go wrong with the plan in PLAN.md?".
+
+| Descriptions | The right one started |
+|---|---|
+| First version (`graph-view` already improved once) | 4 of 8. The main skill stayed out of both questions about a leaderboard |
+| Rewritten to say *when* to use them | 11 of 11, three of the requests being repeats |
+
+Two unrelated requests, about git and a greeting, started nothing. This is one model and a few sentences: when a command does not start by
+itself, name it.
+
+## Clean installs of 2.0.0
+
+Each in an empty folder with its own Claude Code settings, from a copy of this repository: as a plugin, as an update from 1.1.0, with
+`npx skills`, and as the zip, whose Java tests passed after unpacking. Real sessions then used the installed plugin (all twenty agents and
+seven skills were there, and the `debugger` and `premortem` cases passed) and the `npx` copy.
+
 ## The programs
 
 - **Big O**: 200 noisy time series for each of six growths. The true growth was never ruled out, and n², n³ and 2ⁿ were always told apart from

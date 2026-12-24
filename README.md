@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" alt="java-dsa-skill logo: a binary tree with one search path highlighted" width="180">
+  <img src="assets/logo.png" alt="dsa-skill logo: a binary tree with one search path highlighted" width="180">
 </p>
 
-# java-dsa-skill
+# dsa-skill
 
 A Claude skill for data structures and clean code in any language. It makes Claude design before it codes: understand the
 problem, cost at least two candidate designs, decide, write down the invariants and pass a design review, and only then
@@ -18,9 +18,86 @@ As a Claude Code plugin it also brings [twenty specialist agents and a team comm
 [a program that learns from failures](#ibrah-lessons-from-failures), and [four tools](#four-tools) for planning, attacking, measuring
 and seeing your code.
 
-The skill has three parts. `SKILL.md` is a short map that tells the model which file to open for a question. The
+The main skill, `data-structures-java`, has three parts. `SKILL.md` is a short map that tells the model which file to open for a question. The
 `references/` folder holds 57 explanation files, including a list of 225 sources. The `code/` folder is a separate Java 17 project with real
 implementations and tests, so the model reads working code instead of writing it from memory.
+
+## Install
+
+| You use | Install with | You get |
+|---|---|---|
+| Claude Code | [the plugin](#as-a-claude-code-plugin) | Everything: the skill, twenty agents, the commands and the ibrah hooks |
+| Cursor, Codex and other agents | [npx](#with-npx-claude-code-cursor-codex-and-other-agents) | The skill and the commands as skills. No hooks, and no ready-made agents |
+| The Claude app | [the zip](#in-the-claude-app-claudeai) | The skill |
+
+### As a Claude Code plugin
+
+Run these inside Claude Code:
+
+```
+/plugin marketplace add saa-999/dsa-skill
+/plugin install java-dsa-skill@saa-999
+```
+
+Run `/plugin marketplace update saa-999` later to pull new versions. The [changelog](CHANGELOG.md) says what is new. The plugin is called
+`java-dsa-skill`, the first name of this project, so that existing installs keep working.
+
+### With npx (Claude Code, Cursor, Codex and other agents)
+
+The [skills](https://github.com/vercel-labs/skills) CLI installs skills straight from GitHub:
+
+```bash
+npx skills add saa-999/dsa-skill
+```
+
+Add `-g` to install it for your user account instead of the current project, and `-a claude-code` to install it for
+one agent only:
+
+```bash
+npx skills add saa-999/dsa-skill -g -a claude-code
+```
+
+### In the Claude app (claude.ai)
+
+Get `data-structures-java.zip` from the [releases page](https://github.com/saa-999/dsa-skill/releases), or build it
+from a clone of this repository:
+
+```bash
+git archive --format=zip -o data-structures-java.zip HEAD:skills data-structures-java
+```
+
+Then upload it in the Skills section of Claude's settings. Upload the zip as it is; it already contains the
+`data-structures-java` folder with `SKILL.md` inside.
+
+### Manually
+
+Copy the skill folder into your skills directory:
+
+```bash
+git clone https://github.com/saa-999/dsa-skill.git
+cp -r dsa-skill/skills/data-structures-java ~/.claude/skills/
+```
+
+Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to install it for that project only.
+
+### On Agensi
+
+The skill is also listed on the Agensi marketplace:
+[Data Structures, Algorithms & Design Patterns (Java)](https://agensi.io/skills/data-structures-algorithms-design-patterns-java).
+
+## Using it
+
+Once installed, Claude loads the skill when a question matches it. Some examples:
+
+- "Should I use a TreeMap or a HashMap for a leaderboard? Show the costs."
+- "Explain why AVL tree height stays logarithmic."
+- "Write a ring-buffer deque in Java and test it."
+- "Review this class for security problems."
+- "Which GoF pattern fits this code, and is it over-engineered?"
+- "Design a leaderboard with rank queries. Show me the alternatives before any code."
+- "Give me three ways to design an LFU cache and compare them."
+- "Draw the build order of these modules and tell me if there is a cycle."
+- "/java-dsa-skill:team review this service before we open it to the public. Report only."
 
 ## What it covers
 
@@ -85,6 +162,18 @@ from the skill's `agents/` folder.
 The [full record](docs/agents-trial.md) has the results, the method and its limits. `node evals/agents/run.mjs` repeats the test; it
 starts paid sessions.
 
+## Four tools
+
+| Command | What it does |
+|---|---|
+| `/java-dsa-skill:premortem` | Imagines that your plan has failed and works out why, before you build it. It reads the project's own ibrah lessons first |
+| `/java-dsa-skill:attack-lab` | Proves whether a suspected weakness in your own code is real, with a harmless local test that fails before the fix and passes after it. It also has a practice mode |
+| `/java-dsa-skill:big-o` | Runs your code with growing sizes, in any language, and checks a claimed Big O. It says so when the data cannot decide |
+| `/java-dsa-skill:graph-view` | Draws your graph as one offline HTML page and walks through BFS, DFS, Dijkstra or a topological order, in English or Arabic |
+
+You can also just ask: "what could go wrong with this plan?" or "is this really O(n log n)?". `big-o` and `graph-view` need Node.js 20 or
+newer and nothing else. The [trial record](docs/tools-trial.md) says how each one was tried and what that does not show.
+
 ## ibrah: lessons from failures
 
 The plugin also installs `ibrah` (Arabic عِبرة, a lesson learned), a small Node.js program that works with Claude Code
@@ -126,91 +215,7 @@ The trial shows that lessons are saved, kept, shown and used. It does not measur
 [full record](docs/ibrah-trial.md) has the lessons, the hook messages, the problems that earlier rounds uncovered, and the
 steps to run it yourself.
 
-## Four tools
-
-| Command | What it does |
-|---|---|
-| `/java-dsa-skill:premortem` | Imagines that your plan has failed and works out why, before you build it. It reads the project's own ibrah lessons first |
-| `/java-dsa-skill:attack-lab` | Proves whether a suspected weakness in your own code is real, with a harmless local test that fails before the fix and passes after it. It also has a practice mode |
-| `/java-dsa-skill:big-o` | Runs your code with growing sizes, in any language, and checks a claimed Big O. It says so when the data cannot decide |
-| `/java-dsa-skill:graph-view` | Draws your graph as one offline HTML page and walks through BFS, DFS, Dijkstra or a topological order, in English or Arabic |
-
-You can also just ask: "what could go wrong with this plan?" or "is this really O(n log n)?". `big-o` and `graph-view` need Node.js 20 or
-newer and nothing else. The [trial record](docs/tools-trial.md) says how each one was tried and what that does not show.
-
-## On Agensi
-
-The skill is also listed on the Agensi marketplace:
-[Data Structures, Algorithms & Design Patterns (Java)](https://agensi.io/skills/data-structures-algorithms-design-patterns-java).
-
-
-
-## Install
-
-### With npx (Claude Code, Cursor, Codex and other agents)
-
-The [skills](https://github.com/vercel-labs/skills) CLI installs skills straight from GitHub:
-
-```bash
-npx skills add saa-999/java-dsa-skill
-```
-
-Add `-g` to install it for your user account instead of the current project, and `-a claude-code` to install it for
-one agent only:
-
-```bash
-npx skills add saa-999/java-dsa-skill -g -a claude-code
-```
-
-### As a Claude Code plugin
-
-Run these inside Claude Code:
-
-```
-/plugin marketplace add saa-999/java-dsa-skill
-/plugin install java-dsa-skill@saa-999
-```
-
-Run `/plugin marketplace update saa-999` later to pull new versions.
-
-### In the Claude app (claude.ai)
-
-Get `data-structures-java.zip` from the [releases page](https://github.com/saa-999/java-dsa-skill/releases), or build it
-from a clone of this repository:
-
-```bash
-git archive --format=zip -o data-structures-java.zip HEAD:skills data-structures-java
-```
-
-Then upload it in the Skills section of Claude's settings. Upload the zip as it is; it already contains the
-`data-structures-java` folder with `SKILL.md` inside.
-
-### Manually
-
-Copy the skill folder into your skills directory:
-
-```bash
-git clone https://github.com/saa-999/java-dsa-skill.git
-cp -r java-dsa-skill/skills/data-structures-java ~/.claude/skills/
-```
-
-Use `.claude/skills/` inside a project instead of `~/.claude/skills/` to install it for that project only.
-
-## Using it
-
-Once installed, Claude loads the skill when a question matches it. Some examples:
-
-- "Should I use a TreeMap or a HashMap for a leaderboard? Show the costs."
-- "Explain why AVL tree height stays logarithmic."
-- "Write a ring-buffer deque in Java and test it."
-- "Review this class for security problems."
-- "Which GoF pattern fits this code, and is it over-engineered?"
-- "Design a leaderboard with rank queries. Show me the alternatives before any code."
-- "Give me three ways to design an LFU cache and compare them."
-- "Draw the build order of these modules and tell me if there is a cycle."
-- "/java-dsa-skill:team review this service before we open it to the public. Report only."
-
-## Running the Java code
+## Running the code
 
 The project needs only a JDK. From `skills/data-structures-java/code`:
 

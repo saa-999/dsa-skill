@@ -1,6 +1,6 @@
 ---
 name: attack-lab
-description: Proves whether a suspected weakness in the user's own code is real, with a harmless local test that fails before the fix and passes after it. Use when the user wants to test their code against attacks, doubts a security finding, or wants to practise finding and fixing vulnerabilities.
+description: "Use whenever the user asks if a vulnerability or security finding in their own code is real, wants it proved, wants to test their code against attacks (هل الثغرة حقيقية), or wants to practise finding and fixing vulnerabilities. Writes a harmless local test that fails while the weakness is there and passes after the fix, and drops the findings that are not real."
 ---
 
 # attack-lab: prove it, fix it, keep the proof

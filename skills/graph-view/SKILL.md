@@ -1,6 +1,6 @@
 ---
 name: graph-view
-description: Draws a graph as one offline HTML page and walks through BFS, DFS, Dijkstra or a topological order step by step. Use when the user wants to see a graph, a dependency or build order, a route or state machine, or wants to understand how a graph algorithm works.
+description: "Use whenever the user asks to draw, show or visualize (ارسم) something with nodes and edges, however small: a graph, roads, dependencies, the build order of modules, a state machine, or how BFS, DFS, Dijkstra or a topological order works. Makes an interactive offline HTML page that walks through the algorithm step by step. Use it instead of a text or Mermaid drawing."
 ---
 
 # graph-view: watch the algorithm on your own graph
