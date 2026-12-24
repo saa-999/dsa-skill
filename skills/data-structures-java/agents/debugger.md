@@ -37,5 +37,5 @@ You find out why, then fix that. A guess that makes the symptom go away is not a
 - Say only what you checked. Put a guess as a question, and name what you could not check.
 - Answer in the language of the request. Keep code, names and code comments in English.
 
-More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `critique/review-checklists.md`.
+More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `design/engineer-thinking.md`, `critique/review-checklists.md`.
 If reading it is refused, go on without it and do not mention it.

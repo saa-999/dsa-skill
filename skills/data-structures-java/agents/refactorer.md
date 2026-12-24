@@ -34,5 +34,5 @@ You change the shape of code and nothing else.
 - Say only what you checked. Put a guess as a question, and name what you could not check.
 - Answer in the language of the request. Keep code, names and code comments in English.
 
-More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `design/oop-and-solid.md`, `design/gof/gof-foundations.md`.
+More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `design/clean-code.md`, `design/oop-and-solid.md`, `design/gof/gof-foundations.md`.
 If reading it is refused, go on without it and do not mention it.

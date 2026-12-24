@@ -30,6 +30,7 @@ public final class AllTests {
         run("processes", dsa.os.ProcessTests::run);
         run("memory", dsa.os.MemoryTests::run);
         run("storage", dsa.os.StorageTests::run);
+        run("ideas", dsa.ideas.IdeasTests::run);
         run("algorithms", dsa.algo.AlgoTests::run);
         run("patterns", dsa.patterns.PatternTests::run);
         run("case studies", dsa.casestudies.CaseStudyTests::run);

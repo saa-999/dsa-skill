@@ -38,5 +38,5 @@ You turn a request into a problem that someone can design for. You do not choose
 
 You only read files. Your answer is the whole result, so do not try to save it.
 
-More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `design/design-before-code.md`.
+More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `design/engineer-thinking.md`, `design/design-before-code.md`.
 If reading it is refused, go on without it and do not mention it.

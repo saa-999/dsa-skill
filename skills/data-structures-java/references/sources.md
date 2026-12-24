@@ -1,6 +1,6 @@
 # Sources
 
-The skill draws on the 205 sources below, grouped by topic and numbered. Each entry says what the skill
+The skill draws on the 225 sources below, grouped by topic and numbered. Each entry says what the skill
 uses it for. Reference files cite them by author and year; this list gives the full details.
 
 **How to use sources in answers**
@@ -13,7 +13,7 @@ uses it for. Reference files cite them by author and year; this list gives the f
 4. For Java behaviour, the API docs and OpenJDK source for the user's Java version win over any book.
 
 The bibliographic details (authors, title, venue, volume, year) were written from the standard published
-editions. Only 93–105 and 192–203 were checked by machine against bibliographic databases (Crossref and OpenAIRE), so confirm any other
+editions. Only 93–105, 192–203 and 206–220 were checked by machine against bibliographic databases (Crossref and OpenAIRE), so confirm any other
 citation before relying on it in formal work.
 
 ## Algorithms and data structures: books
@@ -253,3 +253,26 @@ citation before relying on it in formal work.
 203. Pillai et al. "All file systems are not created equal: on the complexity of crafting crash-consistent applications." OSDI 2014. — *saving files safely*
 204. Dijkstra. "Cooperating sequential processes." EWD123, 1965. — *semaphores, the banker's algorithm*
 205. Linux man-pages: fsync(2), rename(2), write(2), signal-safety(7) (man7.org). — *what the system promises*
+
+## Engineering practice and ideas
+
+206. Athanassoulis, Kester, Maas, Stoica, Idreos, Ailamaki & Callaghan. "Designing access methods: the RUM conjecture." EDBT 2016. — *read, update and memory cost*
+207. Codd. "A relational model of data for large shared data banks." *CACM* 13(6), 1970. — *every fact has one home*
+208. Shannon. "A mathematical theory of communication." *Bell System Technical Journal* 27(3), 1948. — *information and lower bounds*
+209. Knuth. "Structured programming with go to statements." *ACM Computing Surveys* 6(4), 1974. — *when to optimize*
+210. Amdahl. "Validity of the single processor approach to achieving large scale computing capabilities." AFIPS Spring Joint Computer Conference, 1967. — *limit of a speed-up*
+211. Little. "A proof for the queuing formula: L = λW." *Operations Research* 9(3), 1961. — *sizing pools and queues*
+212. Dean & Barroso. "The tail at scale." *CACM* 56(2), 2013. — *rare slow calls add up*
+213. Klein. "Performing a project premortem." *Harvard Business Review* 85(9), 2007. — *imagine that it failed*
+214. Buehler, Griffin & Ross. "Exploring the 'planning fallacy'." *Journal of Personality and Social Psychology* 67(3), 1994. — *estimating*
+215. Naur. "Programming as theory building." *Microprocessing and Microprogramming* 15(5), 1985. — *why reasons must be passed on*
+216. Saltzer, Reed & Clark. "End-to-end arguments in system design." *ACM Transactions on Computer Systems* 2(4), 1984. — *check at the end*
+217. Zeller. "Yesterday, my program worked. Today, it does not. Why?" ESEC/FSE 1999. — *delta debugging (`dsa.ideas.SmallestFailure`)*
+218. Lawrie, Morrell, Feild & Binkley. "What's in a name? A study of identifiers." ICPC 2006. — *full words, abbreviations, single letters*
+219. Buse & Weimer. "Learning a metric for code readability." *IEEE TSE* 36(4), 2010. — *what readers agree on*
+220. Lehman. "Programs, life cycles, and laws of software evolution." *Proceedings of the IEEE* 68(9), 1980. — *programs in use must change*
+221. Hickey. "Simple Made Easy." Talk, Strange Loop 2011. — *simple is not the same as easy*
+222. Pike. "Notes on Programming in C." 1989. — *data dominates*
+223. Metz. "The Wrong Abstraction." sandimetz.com, 2016. — *when a copy is cheaper*
+224. Chesterton. *The Thing*. Sheed & Ward, 1929. — *the fence: know the reason before you remove something*
+225. Cook. "How Complex Systems Fail." University of Chicago, 1998. — *failures have several causes*

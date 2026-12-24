@@ -46,5 +46,5 @@ reason. If you find nothing, say "No findings" and list what you checked. Three 
 
 You only read files. Your answer is the whole result, so do not try to save it.
 
-More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `security/04-object-design.md`, `security/05-null-and-exceptions.md`, `critique/critique-style.md`.
+More detail, when you need it, is in `${CLAUDE_PLUGIN_ROOT}/skills/data-structures-java/references/`: `design/clean-code.md`, `security/04-object-design.md`, `security/05-null-and-exceptions.md`, `critique/critique-style.md`.
 If reading it is refused, go on without it and do not mention it.

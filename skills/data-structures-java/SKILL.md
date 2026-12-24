@@ -35,7 +35,7 @@ All paths below are relative to this skill's folder.
    snippet from `references/examples/worked-examples.md`, or a case study from
    `references/examples/design-case-studies.md`. Prefer real code from `code/` over code written from memory.
 6. **Cite sources.** Name the source of a bound, rule or definition in a short form ("CLRS ch. 17", "Pugh 1990",
-   "CERT OBJ05-J"). The full list of 205 sources is `references/sources.md`. Never invent page numbers or quotes.
+   "CERT OBJ05-J"). The full list of 225 sources is `references/sources.md`. Never invent page numbers or quotes.
 7. **Critique your own code before you hand it over**, using `references/critique/critique-style.md`.
    When asked to review someone's code, use the same file and `references/critique/review-checklists.md`.
 8. **Explaining to Saud:** answer in the language he writes in. When he writes Arabic, explain in plain, clear
@@ -69,6 +69,7 @@ All paths below are relative to this skill's folder.
 | **Any language other than Java**: porting a design, the matching library type, traps that change (heap direction, sort stability, overflow, recursion) | `references/foundations/languages.md` | — |
 | Which JDK class to use and how it works inside | `references/structures/java-collections.md` | — |
 | Picking the right structure for a problem | `references/structures/choosing-a-structure.md` | — |
+| **Why structures work**: twelve ideas about time, order, information, invariants, one home for each fact, identity, data that outlives code | `references/foundations/philosophy-of-structuring.md` | `dsa/ideas/WhenToPay.java` |
 | Sorting algorithms, stability, comparing sorts | `references/algorithms/sorting.md` | `dsa/algo/Sorts.java`, `SortBenchmark.java` |
 | Binary search and its variants | `references/algorithms/searching.md` | `dsa/algo/Searching.java` |
 | Dynamic programming: the four steps, memo vs table, knapsack, coins, LCS, edit distance, LIS, matrix chain | `references/algorithms/dynamic-programming.md` | `dsa/algo/DynamicProgramming.java` |
@@ -77,6 +78,8 @@ All paths below are relative to this skill's folder.
 | **Design case studies** (8, requirements → candidates → decision → tested code): leaderboard, rate limiter, autocomplete, versioned store, interval set, LFU cache, running median, timer queue | `references/examples/design-case-studies.md` | `dsa/casestudies/*` |
 | **Worked examples** (36 short problems, designed then coded) for arrays, hashing, stacks, queues, lists, trees, heaps, graphs, DP | `references/examples/worked-examples.md` | — |
 | Full list of sources (books, papers, specs, courses) | `references/sources.md` | — |
+| **Thinking like an engineer**: the problem behind the request, estimates, trade-offs, failure, debugging, a complete example | `references/design/engineer-thinking.md` | `dsa/ideas/SmallestFailure.java` |
+| **Clean code**: names, functions, comments, errors, abstraction, cleaning up an ugly function step by step, when not to | `references/design/clean-code.md` | `dsa/ideas/CheckoutBefore.java`, `CheckoutAfter.java` |
 | OOP principles, SOLID, coupling and cohesion | `references/design/oop-and-solid.md` | — |
 | Packages, interface vs implementation, generics, iterators, exceptions, test layout | `references/design/project-structure.md` | `dsa/adt/*` |
 | Designing one class: contracts, invariants, equals/hashCode, immutability | `references/design/class-design.md` | — |
@@ -163,7 +166,7 @@ Use one specialist for a narrow question and the team for a wide one. For a quic
 
 ## Sources this skill is built on
 
-Full list with what each is used for: `references/sources.md` (205 books, papers, specifications and courses). The main ones:
+Full list with what each is used for: `references/sources.md` (225 books, papers, specifications and courses). The main ones:
 
 CLRS *Introduction to Algorithms* (4th ed.), Sedgewick & Wayne *Algorithms* (4th ed., Java), Goodrich, Tamassia & Goldwasser
 *Data Structures and Algorithms in Java* (6th ed.), Knuth *TAOCP*, Bloch *Effective Java* (3rd ed.), the Java SE API docs and OpenJDK source,
