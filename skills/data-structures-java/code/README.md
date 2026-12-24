@@ -26,14 +26,14 @@ on), so they can call the package-private `checkInvariants()` methods. `dsa.test
 From this `code/` folder:
 
 ```
-javac -d out --release 17 $(find src -name "*.java")
+javac -encoding UTF-8 -d out --release 17 $(find src -name "*.java")
 java -cp out dsa.tests.AllTests
 ```
 
 On Windows PowerShell:
 
 ```
-javac -d out --release 17 (Get-ChildItem -Recurse -Filter *.java src).FullName
+javac -encoding UTF-8 -d out --release 17 (Get-ChildItem -Recurse -Filter *.java src).FullName
 java -cp out dsa.tests.AllTests
 ```
 

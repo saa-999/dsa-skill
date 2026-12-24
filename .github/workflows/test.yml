@@ -27,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: ${{ matrix.java }}
       - name: Compile with all warnings as errors
-        run: javac -Xlint:all -Werror -d out --release 17 $(find src -name "*.java")
+        run: javac -encoding UTF-8 -Xlint:all -Werror -d out --release 17 $(find src -name "*.java")
       - name: Run tests
         run: java -cp out dsa.tests.AllTests
 
